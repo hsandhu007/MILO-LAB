@@ -101,6 +101,27 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 .embedded-controls{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:11px}
 .embedded-controls .circle{width:34px;height:34px;flex:none}
 .embedded-controls .more-music-btn{margin-left:auto}
+/* Override the full-card invisible feature-link button styling for real player controls. */
+.music-feature .embedded-controls button,
+.music-feature .embedded-controls .circle,
+.music-feature .embedded-controls .more-music-btn{
+ position:relative!important;inset:auto!important;width:auto!important;height:auto!important;
+ min-width:36px;min-height:36px;opacity:1!important;display:inline-flex!important;
+ align-items:center;justify-content:center;z-index:3;pointer-events:auto;
+}
+.music-feature .embedded-controls .circle{
+ width:38px!important;height:38px!important;min-width:38px;min-height:38px;
+ border:1px solid #a4b6ff55;background:#ffffff12;border-radius:50%;
+}
+.music-feature .embedded-controls .circle.play{
+ background:linear-gradient(135deg,var(--cyan),var(--violet));color:#10152a;border:0;
+}
+.music-feature .embedded-controls .more-music-btn{
+ padding:9px 12px;border:1px solid #85eaf255;background:#65e7f213;
+ color:var(--cyan);border-radius:999px;font:10px 'DM Mono';white-space:nowrap;
+}
+.music-feature .embedded-controls button:hover{transform:translateY(-1px);filter:brightness(1.15)}
+
 .music-feature .tag{margin-top:14px}
 @media(max-width:540px){.music-feature{min-height:0}.embedded-controls{gap:6px}.embedded-controls .circle{width:32px;height:32px}.embedded-controls .more-music-btn{font-size:9px;padding:8px}}
 </style>

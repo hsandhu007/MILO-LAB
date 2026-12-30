@@ -209,35 +209,34 @@ body.time-night .birds{stroke:#d6e6ff;opacity:.6}
 @keyframes fireflyBlink{to{opacity:.2;filter:drop-shadow(0 0 8px #d8ffb0)}}
 @media(max-width:800px){.hero-scene{inset:-20px -8vw -20px;opacity:.98}.hero-scene:after{background:linear-gradient(90deg,rgba(5,10,22,.34),rgba(5,10,22,.05) 75%),linear-gradient(0deg,rgba(5,10,22,.18),transparent 50%)}.hero-scene svg{min-height:560px}}
 @media(prefers-reduced-motion:reduce){.hero-scene *{animation:none!important}}
+
+/* Cinematic full-width lakeside scene with a compact side greeting and Earth */
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:22px;min-height:590px;padding:150px 18px 54px;align-items:center;overflow:visible}
+.hero-scene{position:absolute;z-index:0;inset:0 -3vw 0;overflow:hidden;border-radius:28px;pointer-events:none;opacity:1;background:#0b1727;box-shadow:inset 0 0 90px #02071199}
+.hero-scene canvas{display:block;width:100%;height:100%;min-height:590px}
+.hero-copy{z-index:2;max-width:680px;align-self:end;padding:0 0 12px;text-shadow:0 2px 18px #07101dbb}
+.hero-copy .live-time{display:inline-flex;padding:10px 13px;border:1px solid #ffffff55;border-radius:14px;background:#07152588;backdrop-filter:blur(12px);color:#fff}
+.hero-copy .eyebrow{color:#fff;text-shadow:0 1px 10px #000}
+.hero-copy h1{font-size:clamp(42px,5.2vw,70px);max-width:640px;margin:12px 0}
+.hero-copy p{color:#f1f6ff;max-width:580px;text-shadow:0 2px 12px #07101d}
+.time-atmosphere{position:absolute;z-index:2;left:22px;top:24px;inset:auto;pointer-events:none;display:block;opacity:1}
+.time-atmosphere>span{position:static;display:block;font-size:clamp(26px,3.4vw,42px);font-weight:700;letter-spacing:-.04em;white-space:normal;color:#fff!important;text-shadow:0 3px 20px #000b;animation:timeWordFloat 7s ease-in-out infinite alternate}
+.time-atmosphere i{display:none}
+.hero-art{z-index:3;width:190px;height:230px;align-self:center;justify-self:end;transform:scale(.72);transform-origin:center right}
+.hero-art .planet{width:190px;height:190px}
+.hero-art .orbit{width:255px;height:255px}
+.hero-art .float-tag{font-size:8px;padding:7px 9px;white-space:nowrap}
+.hero-art .tag-a{top:2px;left:-35px}.hero-art .tag-b{right:-30px;bottom:20px}.hero-art .tag-c{left:-26px;bottom:-4px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr) 115px;min-height:570px;padding:115px 12px 34px;gap:0}.hero-scene{inset:0 -5vw 0}.hero-scene canvas{min-height:570px}.hero-art{width:135px;height:180px;transform:scale(.54);transform-origin:center right}.time-atmosphere{left:14px;top:20px}.hero-copy{align-self:end}.hero-copy h1{font-size:clamp(38px,8vw,54px)}}
+@media(max-width:540px){.hero{min-height:650px;grid-template-columns:minmax(0,1fr) 84px;padding:105px 5px 25px;gap:0}.hero-scene canvas{min-height:650px}.hero-art{width:105px;height:145px;transform:scale(.4);transform-origin:center right}.hero-art .float-tag{display:none}.hero-copy{grid-column:1 / -1;max-width:100%;padding-right:4px}.hero-copy h1{font-size:clamp(38px,11vw,52px)}.hero-copy p{font-size:14px;line-height:1.55}.hero-copy .actions{margin-top:17px}.time-atmosphere>span{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.time-atmosphere>span{animation:none}}
 </style>
 </head>
 <body>
 <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 <header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="brandmark">M</span><span>MILO LAB<small>PLAY BEYOND ORDINARY</small></span></a><nav class="nav"><a href="#explore">Explore</a><a href="#myday">My Day</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a><a href="#explore" id="openMusicNav">Music</a></nav><span class="pill">BETA · 001</span></div></header>
 <main class="wrap">
-<section class="hero"><div class="hero-scene" aria-hidden="true">
-<svg viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" role="presentation">
-<defs>
- <linearGradient id="morningSky" x2="0" y2="1"><stop stop-color="#4b8fbd"/><stop offset=".58" stop-color="#f5b77c"/><stop offset="1" stop-color="#f9d8a0"/></linearGradient>
- <linearGradient id="daySky" x2="0" y2="1"><stop stop-color="#3b91d0"/><stop offset=".7" stop-color="#a9e5ed"/><stop offset="1" stop-color="#e0f5e8"/></linearGradient>
- <linearGradient id="eveningSky" x2="0" y2="1"><stop stop-color="#443d78"/><stop offset=".5" stop-color="#e17b79"/><stop offset="1" stop-color="#f8b77d"/></linearGradient>
- <linearGradient id="nightSky" x2="0" y2="1"><stop stop-color="#08152e"/><stop offset=".7" stop-color="#172c50"/><stop offset="1" stop-color="#274765"/></linearGradient>
- <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#62b6c7" stop-opacity=".75"/><stop offset="1" stop-color="#142d48" stop-opacity=".92"/></linearGradient>
- <radialGradient id="sunGlow"><stop stop-color="#fff5c9" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe0a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient>
-</defs>
-<g class="scene-morning"><rect width="1400" height="520" fill="url(#morningSky)"/><circle cx="1050" cy="150" r="130" fill="url(#sunGlow)"/><circle class="scene-sun" cx="1050" cy="150" r="48" fill="#fff0bd"/><g class="scene-clouds" fill="#fff4df" opacity=".72"><path d="M180 150q8-32 42-25 14-45 63-30 27 9 29 36 37-4 42 28H180z"/><path d="M720 92q12-26 40-16 16-37 55-20 20 9 22 31 30-2 35 22H720z"/></g></g>
-<g class="scene-afternoon"><rect width="1400" height="520" fill="url(#daySky)"/><circle cx="1070" cy="105" r="140" fill="url(#sunGlow)"/><circle class="scene-sun" cx="1070" cy="105" r="53" fill="#fff5bf"/><g class="scene-clouds" fill="#fff" opacity=".72"><path d="M180 105q8-32 42-25 14-45 63-30 27 9 29 36 37-4 42 28H180z"/><path d="M710 170q12-26 40-16 16-37 55-20 20 9 22 31 30-2 35 22H710z"/></g></g>
-<g class="scene-evening"><rect width="1400" height="520" fill="url(#eveningSky)"/><circle cx="1030" cy="235" r="160" fill="url(#sunGlow)"/><circle class="scene-sun sunset-sun" cx="1030" cy="235" r="57" fill="#ffd19a"/><g class="scene-clouds" fill="#ffd4c1" opacity=".45"><path d="M180 125q8-32 42-25 14-45 63-30 27 9 29 36 37-4 42 28H180z"/><path d="M720 145q12-26 40-16 16-37 55-20 20 9 22 31 30-2 35 22H720z"/></g></g>
-<g class="scene-night"><rect width="1400" height="520" fill="url(#nightSky)"/><g fill="#fff" opacity=".85"><circle cx="140" cy="82" r="2"/><circle cx="260" cy="160" r="1.8"/><circle cx="420" cy="65" r="1.5"/><circle cx="580" cy="125" r="2"/><circle cx="720" cy="55" r="1.5"/><circle cx="890" cy="120" r="2"/><circle cx="1160" cy="60" r="1.8"/><circle cx="1290" cy="165" r="1.5"/><circle cx="1000" cy="210" r="1.5"/></g><circle cx="1060" cy="125" r="72" fill="#dce9ff" opacity=".13"/><path d="M1085 67a63 63 0 1 0 44 104 70 70 0 0 1-44-104" fill="#f2f0d9"/><g class="fireflies" fill="#d8ffb0"><circle cx="180" cy="340" r="3"/><circle cx="350" cy="390" r="2.5"/><circle cx="1180" cy="360" r="3"/><circle cx="1300" cy="315" r="2"/></g></g>
-<path d="M0 300Q180 235 350 290T700 275T1050 285T1400 250V520H0Z" fill="#234c49" opacity=".8"/>
-<path d="M0 340Q190 300 380 337T760 320T1100 334T1400 305V520H0Z" fill="#183e39"/>
-<path d="M0 370Q240 335 470 365T930 355T1400 360V520H0Z" fill="url(#lake)"/>
-<path d="M0 385Q230 352 480 382T950 374T1400 378" fill="none" stroke="#c2f3e6" stroke-opacity=".38" stroke-width="3"/>
-<g class="lake-glimmer" fill="none" stroke="#e5fff0" stroke-linecap="round" opacity=".45"><path d="M180 420h170M540 450h240M970 410h190M1130 470h120" stroke-width="3"/><path d="M80 475h110M390 405h90M820 490h150" stroke-width="2"/></g>
-<g class="trees" fill="#102f2b"><path d="M65 380V230h12v150zM32 285l39-92 40 92H32zM40 320l31-78 34 78H40z"/><path d="M1290 380V210h13v170zM1250 270l46-105 49 105h-95zM1258 315l38-88 42 88h-80z"/><path d="M210 366V280h8v86zM186 315l28-65 31 65h-59zM1160 366V275h9v91zM1134 315l30-72 33 72h-63z"/></g>
-<g class="birds" fill="none" stroke="#172e39" stroke-width="3.5" stroke-linecap="round"><path d="M400 165q17-18 34 0 17-18 34 0"/><path d="M465 195q12-13 24 0 12-13 24 0"/><path d="M560 145q14-15 28 0 14-15 28 0"/></g>
-<path d="M0 498Q250 465 480 500T940 492T1400 480V520H0Z" fill="#0b292b" opacity=".7"/>
-</svg></div><div class="time-atmosphere" aria-hidden="true"><span id="timeGreeting">Good morning</span><i></i></div><div class="hero-copy"><div class="welcome-line" id="welcomeLine">YOUR PERSONAL PLAYGROUND</div><div class="live-time" aria-live="off"><span class="live-dot"></span><span id="liveDate">LOADING DATE</span><b id="liveClock">00:00:00</b></div><div class="eyebrow">✦ A playground for curious minds</div><h1 id="welcomeTitle">Hello, <span class="gradient" id="welcomeName">Explorer</span>!</h1><p>Games, music, experiments and little moments of creativity — all in one place. Explore something new, make something yours, and stay a little longer.</p><div class="actions"><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div></div><div class="hero-art"><div class="orbit"></div><div class="planet" role="img" aria-label="Realistic rotating Earth with natural land, oceans, clouds and illuminated cities"><div class="earth-night"></div><div class="earth-shade"></div><div class="earth-atmosphere"></div></div><div class="float-tag tag-a">✦ LIVE EARTH · 3D</div><div class="float-tag tag-b">DAY / NIGHT · ROTATING</div><div class="float-tag tag-c">NASA SATELLITE TEXTURES</div></div></section>
+<section class="hero"><div class="hero-scene" aria-hidden="true"><canvas id="cinematicLake"></canvas></div><div class="time-atmosphere" aria-hidden="true"><span id="timeGreeting">Good morning</span><i></i></div><div class="hero-copy"><div class="welcome-line" id="welcomeLine">YOUR PERSONAL PLAYGROUND</div><div class="live-time" aria-live="off"><span class="live-dot"></span><span id="liveDate">LOADING DATE</span><b id="liveClock">00:00:00</b></div><div class="eyebrow">✦ A playground for curious minds</div><h1 id="welcomeTitle">Hello, <span class="gradient" id="welcomeName">Explorer</span>!</h1><p>Games, music, experiments and little moments of creativity — all in one place. Explore something new, make something yours, and stay a little longer.</p><div class="actions"><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div></div><div class="hero-art"><div class="orbit"></div><div class="planet" role="img" aria-label="Realistic rotating Earth with natural land, oceans, clouds and illuminated cities"><div class="earth-night"></div><div class="earth-shade"></div><div class="earth-atmosphere"></div></div><div class="float-tag tag-a">✦ LIVE EARTH · 3D</div><div class="float-tag tag-b">DAY / NIGHT · ROTATING</div><div class="float-tag tag-c">NASA SATELLITE TEXTURES</div></div></section>
 <section class="section" id="explore"><div class="section-head"><div><div class="eyebrow">01 / Discover</div><h2>Enter your playground.</h2></div><div class="sub">Pick a portal. Follow your curiosity.</div></div><div class="grid">
 <article class="feature glass"><div class="icon">🕹️</div><span class="arrow">↗</span><h3>Retro Arcade</h3><p>Quick games, pixel energy and high-score moments. Your next “one more try”.</p><span class="tag">PLAY · INTERACTIVE</span><button onclick="document.querySelector('#arcade').scrollIntoView({behavior:'smooth'})" aria-label="Open arcade"></button></article>
 <article class="feature glass music-feature">
@@ -356,4 +355,46 @@ function render(){const done=d.tasks.filter(t=>t.done).length;by('mdTaskCount').
 by('mdMonth').value=today().slice(0,7);by('mdWaterGoal').onchange=()=>{const n=Number(by('mdWaterGoal').value);if(Number.isFinite(n)&&n>=0.5&&n<=10){d.waterGoal=n;save()}else{by('mdWaterGoal').value=d.waterGoal;showToast('Choose a goal between 0.5 and 10 litres.')}};by('mdMonth').onchange=renderMonth;by('mdForm').onsubmit=e=>{e.preventDefault();const name=by('mdTask').value.trim();if(!name)return;d.tasks.push({id:Date.now().toString(36),name,done:false,priority:by('mdPriority').value,deadline:by('mdDeadline').value});by('mdTask').value='';by('mdDeadline').value='';mark();save()};document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const k=b.dataset.md;d[k]=Math.max(0,Math.round(((d[k]||0)+Number(b.dataset.step))*100)/100);mark();save()});['mdWorkout','mdBook'].forEach(id=>by(id).onchange=()=>{d[id==='mdWorkout'?'workout':'book']=by(id).value;save()});render()})();
 </script>
 <script src="./games.js"></script>
+<script>
+// Cinematic lakeside canvas: follows the same visitor-local clock as the live timestamp.
+(()=>{
+ const canvas=document.getElementById('cinematicLake');if(!canvas)return;const ctx=canvas.getContext('2d');let W=0,H=0,dpr=1,t=0,last=0,wind=1,px=0,py=0,targetX=0,targetY=0;
+ const palettes={
+ morning:{sky:[[44,78,130],[158,145,178],[255,198,148]],sun:[255,240,200],glow:[255,190,110],far:[95,108,140],mid:[66,86,112],near:[38,62,74],ground:[34,60,52],tree:[22,46,40],leaf:[45,82,62],water:[120,130,155],["bottom"]:[28,42,62],cloud:[255,224,198],stars:0,mist:.42},
+ afternoon:{sky:[[36,112,198],[104,178,232],[210,234,248]],sun:[255,252,232],glow:[255,242,190],far:[112,146,178],mid:[76,118,142],near:[44,88,86],ground:[48,96,56],tree:[26,68,38],leaf:[56,118,56],water:[96,162,210],bottom:[28,76,120],cloud:[255,255,255],stars:0,mist:.1},
+ evening:{sky:[[28,28,68],[142,68,96],[255,138,76]],sun:[255,200,120],glow:[255,102,54],far:[76,54,84],mid:[54,38,62],near:[34,28,42],ground:[32,30,38],tree:[18,22,28],leaf:[42,36,44],water:[182,92,82],bottom:[26,22,42],cloud:[255,152,108],stars:.18,mist:.2},
+ night:{sky:[[5,10,24],[12,24,48],[22,42,72]],sun:[235,242,255],glow:[120,165,255],far:[20,32,52],mid:[14,24,40],near:[10,18,30],ground:[10,22,28],tree:[6,14,20],leaf:[14,28,36],water:[22,40,68],bottom:[6,12,24],cloud:[58,76,112],stars:1,mist:.18}};
+ let mode='morning',from=palettes.morning,to=palettes.morning,blend=1;
+ const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgb=(a)=>'rgb('+a.map(Math.round).join(',')+')';
+ function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ new ResizeObserver(resize).observe(canvas);resize();
+ const stars=Array.from({length:150},()=>({x:Math.random(),y:Math.random()*.58,r:.5+Math.random()*1.5,p:Math.random()*6.28}));
+ const clouds=Array.from({length:8},(_,i)=>({x:i/7,y:.12+Math.random()*.22,s:.55+Math.random()*.8,v:5+Math.random()*10}));
+ const birds=Array.from({length:11},()=>({x:Math.random(),y:.12+Math.random()*.3,v:.018+Math.random()*.025,p:Math.random()*6.28}));
+ const fireflies=Array.from({length:36},()=>({x:Math.random(),y:.55+Math.random()*.38,p:Math.random()*6.28}));
+ const treeX=[.025,.07,.12,.18,.25,.34,.69,.77,.84,.91,.97];
+ function syncMode(){const next=['morning','afternoon','evening','night'].find(x=>document.body.classList.contains('time-'+x))||'morning';if(next!==mode){mode=next;from={...to};to=palettes[mode];blend=0}}
+ function mountain(base,amp,freq,seed,color,shift){ctx.beginPath();ctx.moveTo(-20,H);for(let x=-20;x<=W+20;x+=Math.max(12,W/70)){const n=(x-shift)*freq,y=base-(Math.sin(n+seed)*amp*.55+Math.sin(n*2.1+seed*1.7)*amp*.28+Math.sin(n*4.3+seed*.5)*amp*.12);ctx.lineTo(x,y)}ctx.lineTo(W+20,H);ctx.closePath();ctx.fillStyle=rgb(color);ctx.fill()}
+ function tree(x,base,h,w,reflect=false){ctx.save();ctx.translate(x+px*18,base);if(reflect)ctx.scale(1,-.72);ctx.fillStyle=rgb(state.tree);ctx.fillRect(-2,-h*.18,4,h*.2);for(let i=0;i<4;i++){let y=-h*(.18+i*.14),ww=w*(1-i*.17);ctx.beginPath();ctx.moveTo(Math.sin(t+ x)*4,y-h*.34);ctx.lineTo(-ww,y);ctx.lineTo(ww,y);ctx.closePath();ctx.fillStyle=rgb(i%2?state.leaf:state.tree);ctx.fill()}ctx.restore()}
+ function draw(now){const dt=Math.min(.04,(now-last)/1000||.016);last=now;t+=dt;syncMode();blend=Math.min(1,blend+dt*.48);const k=blend;const state={sky:from.sky.map((v,i)=>mix(v,to.sky[i],k)),sun:mix(from.sun,to.sun,k),glow:mix(from.glow,to.glow,k),far:mix(from.far,to.far,k),mid:mix(from.mid,to.mid,k),near:mix(from.near,to.near,k),ground:mix(from.ground,to.ground,k),tree:mix(from.tree,to.tree,k),leaf:mix(from.leaf,to.leaf,k),water:mix(from.water,to.water,k),bottom:mix(from.bottom||from.water,to.bottom||to.water,k),cloud:mix(from.cloud,to.cloud,k),stars:from.stars+(to.stars-from.stars)*k,mist:from.mist+(to.mist-from.mist)*k};px+=(targetX-px)*dt*2;py+=(targetY-py)*dt*2;const horizon=H*.61+py*10;
+ let g=ctx.createLinearGradient(0,0,0,horizon);g.addColorStop(0,rgb(state.sky[0]));g.addColorStop(.56,rgb(state.sky[1]));g.addColorStop(1,rgb(state.sky[2]));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ stars.forEach(s=>{let a=state.stars*(.35+.65*Math.sin(t*2+s.p));if(a>.02){ctx.fillStyle='rgba(255,255,255,'+a+')';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.28);ctx.fill()}});
+ const sx=W*(mode==='morning'?.24:mode==='afternoon'?.68:mode==='evening'?.78:.32),sy=H*(mode==='morning'?.42:mode==='afternoon'?.17:mode==='evening'?.49:.2),sr=mode==='night'?24:36;let glow=ctx.createRadialGradient(sx,sy,4,sx,sy,sr*6);glow.addColorStop(0,rgb(state.glow));glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(sx-sr*6,sy-sr*6,sr*12,sr*12);ctx.fillStyle=rgb(state.sun);ctx.beginPath();ctx.arc(sx,sy,sr,0,6.28);ctx.fill();
+ clouds.forEach(c=>{c.x+=dt*c.v/W*wind;if(c.x>1.2)c.x=-.2;const x=c.x*W+px*12,y=c.y*H+py*5,s=c.s;ctx.fillStyle='rgba('+state.cloud.map(Math.round).join(',')+',.58)';ctx.beginPath();ctx.ellipse(x,y,52*s,15*s,0,0,6.28);ctx.ellipse(x-27*s,y+5*s,29*s,13*s,0,0,6.28);ctx.ellipse(x+28*s,y+4*s,32*s,12*s,0,0,6.28);ctx.fill()});
+ mountain(horizon-22,H*.15,.003,.6,state.far,px*8);mountain(horizon-7,H*.105,.004,2.4,state.mid,px*13);mountain(horizon+7,H*.065,.006,4.1,state.near,px*18);
+ if(state.mist>.02){let m=ctx.createLinearGradient(0,horizon-45,0,horizon+30);m.addColorStop(0,'transparent');m.addColorStop(.55,'rgba(255,245,235,'+(state.mist*.5)+')');m.addColorStop(1,'transparent');ctx.fillStyle=m;ctx.fillRect(0,horizon-45,W,75)}
+ let water=ctx.createLinearGradient(0,horizon,0,H);water.addColorStop(0,rgb(state.water));water.addColorStop(1,rgb(state.bottom));ctx.fillStyle=water;ctx.fillRect(0,horizon,W,H-horizon);
+ treeX.forEach((x,i)=>tree(x*W,horizon+7,H*(.13+(i%3)*.025),18+(i%4)*7,true));
+ for(let y=horizon+5;y<H;y+=7){let d=(y-horizon)/(H-horizon),wave=Math.sin(t*2+y*.13)*(8+d*22)*wind;ctx.fillStyle='rgba('+state.sun.map(Math.round).join(',')+','+(.24*(1-d*.7))+')';ctx.fillRect(sx-(sr*.6+d*sr*3)/2+wave,y,sr*.6+d*sr*3,2)}
+ ctx.strokeStyle='rgba(255,255,255,.14)';for(let i=0;i<25;i++){let y=horizon+12+i/25*(H-horizon-15),x=(t*20*wind+i*137)%(W+160)-80;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+30+(i%5)*19,y);ctx.stroke()}
+ ctx.fillStyle=rgb(state.ground);ctx.fillRect(0,horizon-2,W,10);treeX.forEach((x,i)=>tree(x*W,horizon+8,H*(.14+(i%3)*.026),20+(i%4)*8,false));
+ // A small warm lakeside cabin anchors the scene.
+ const cx=W*.51,cy=horizon+7;ctx.fillStyle='#47352f';ctx.fillRect(cx-42,cy-40,84,40);ctx.fillStyle='#29232a';ctx.beginPath();ctx.moveTo(cx-54,cy-38);ctx.lineTo(cx,cy-76);ctx.lineTo(cx+54,cy-38);ctx.fill();ctx.fillStyle=mode==='night'?'#ffd987':'#f8dca8';ctx.shadowColor='#ffc86b';ctx.shadowBlur=mode==='night'?18:6;ctx.fillRect(cx-28,cy-27,13,14);ctx.fillRect(cx+15,cy-27,13,14);ctx.shadowBlur=0;
+ birds.forEach(b=>{if(mode==='night')return;b.x+=b.v*dt;if(b.x>1.1)b.x=-.1;let x=b.x*W,y=b.y*H+Math.sin(t*2+b.p)*8,flap=Math.sin(t*9+b.p)*5;ctx.strokeStyle='rgba(20,27,38,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-9,y+flap);ctx.quadraticCurveTo(x,y-7,x+9,y+flap);ctx.stroke()});
+ if(mode==='night'||mode==='evening')fireflies.forEach(f=>{let a=(mode==='night'?1:.35)*(.3+.7*(.5+.5*Math.sin(t*3+f.p)));ctx.fillStyle='rgba(255,239,140,'+a+')';ctx.shadowColor='#ffe88a';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(f.x*W,f.y*H,2,0,6.28);ctx.fill();ctx.shadowBlur=0});
+ requestAnimationFrame(draw)}
+ window.addEventListener('pointermove',e=>{targetX=(e.clientX/W-.5)*2;targetY=(e.clientY/H-.5)*2},{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});requestAnimationFrame(draw);
+})();
+</script>
+
 </body></html>

@@ -76,10 +76,10 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 @media(max-width:800px){.myday-stats{grid-template-columns:repeat(2,1fr)}.myday-columns{grid-template-columns:1fr}}@media(max-width:540px){.myday-shell{padding:13px}.myday-panel{padding:13px}.myday-stat{padding:11px}.myday-stat strong{font-size:23px}.myday-extra{grid-template-columns:1fr}.myday-week div{font-size:8px}}
 
 /* Real Earth globe — NASA Blue Marble + Earth-at-Night satellite imagery */
-.planet{isolation:isolate;overflow:hidden;background-color:#071426;background-image:url('https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png');background-repeat:repeat-x;background-size:auto 100%;background-position:0 50%;animation:earthRotate 85s linear infinite,earthFloat 8s ease-in-out infinite alternate;box-shadow:inset -34px -13px 52px #020713d9,inset 10px 5px 28px #d4f8ff30,0 0 24px #54b8ff55,0 0 75px #2879cb42,0 0 135px #4f86ff20}
+.planet{isolation:isolate;overflow:hidden;background-color:#071426;background-image:url('https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a002900/a002915/bluemarble-2048.png');background-repeat:repeat-x;background-size:auto 100%;background-position:0 50%;animation:earthRotate 48s linear infinite,earthFloat 8s ease-in-out infinite alternate;box-shadow:inset -34px -13px 52px #020713d9,inset 10px 5px 28px #d4f8ff30,0 0 24px #54b8ff55,0 0 75px #2879cb42,0 0 135px #4f86ff20}
 @keyframes earthRotate{from{background-position:0 50%}to{background-position:100% 50%}}
 @keyframes earthFloat{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
-.planet:before{content:"";position:absolute;inset:0;border:0;border-radius:50%;transform:none;background-image:url('https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030000/a030028/earthatnight2012_print.jpg');background-repeat:repeat-x;background-size:auto 100%;background-position:0 50%;mix-blend-mode:screen;opacity:.7;animation:earthRotate 85s linear infinite;mask-image:linear-gradient(90deg,transparent 5%,#000 42%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 42%,#000 100%);pointer-events:none}
+.planet:before{content:"";position:absolute;inset:0;border:0;border-radius:50%;transform:none;background-image:url('https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030000/a030028/earthatnight2012_print.jpg');background-repeat:repeat-x;background-size:auto 100%;background-position:0 50%;mix-blend-mode:screen;opacity:.7;animation:earthRotate 48s linear infinite;mask-image:linear-gradient(90deg,transparent 5%,#000 42%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 42%,#000 100%);pointer-events:none}
 .planet:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #b8e8ff70;transform:none;background:radial-gradient(ellipse at 28% 25%,#ffffff24 0,transparent 30%),radial-gradient(ellipse at 75% 78%,#020713a8 0,transparent 57%),linear-gradient(90deg,transparent 42%,#02081718 58%,#02081788 100%);box-shadow:inset -24px -7px 40px #020713aa,inset 2px 2px 18px #e3f7ff2b,0 0 18px #70cfff55;pointer-events:none}
 .earth-night,.earth-shade,.earth-atmosphere{position:absolute;inset:-2px;border-radius:50%;pointer-events:none}
 .earth-night{z-index:1;background:radial-gradient(ellipse at 36% 22%,#ffffff18,transparent 42%);mix-blend-mode:screen}
@@ -126,6 +126,20 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 
 .music-feature .tag{margin-top:14px}
 @media(max-width:540px){.music-feature{min-height:0}.embedded-controls{gap:6px}.embedded-controls .circle{width:32px;height:32px}.embedded-controls .more-music-btn{font-size:9px;padding:8px}}
+
+/* Arcade visual polish and persistent-progress feedback */
+.game-lobby{perspective:1000px}
+.game-tile{position:relative;overflow:hidden;transform:translateZ(0);transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s,background .28s;animation:arcadeTileIn .55s both}
+.game-tile:nth-child(2n){animation-delay:.05s}.game-tile:nth-child(3n){animation-delay:.1s}
+.game-tile:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 18px 45px #0005,0 0 24px #65e7f222}
+.game-tile:after{content:"";position:absolute;inset:-80% auto -80% -45%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff13,transparent);transition:left .6s;pointer-events:none}
+.game-tile:hover:after{left:130%}
+.tile-progress{display:block;margin-top:10px;color:var(--cyan);font:10px 'DM Mono',monospace;letter-spacing:.04em}
+.game-play{animation:arcadePanelIn .38s cubic-bezier(.2,.8,.2,1)}
+#game{touch-action:none;overscroll-behavior:contain;display:block;max-width:100%;height:auto}
+@keyframes arcadeTileIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arcadePanelIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.game-tile,.game-play{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>

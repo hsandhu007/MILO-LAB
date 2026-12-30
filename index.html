@@ -157,13 +157,36 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 .monthly-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}.monthly-card{padding:12px;border:1px solid #ffffff12;border-radius:13px;background:#ffffff07}.monthly-card small{display:block;color:var(--muted);font:9px 'DM Mono';letter-spacing:.08em}.monthly-card b{display:block;font-size:21px;margin-top:7px}
 .monthly-days{display:grid;gap:6px;max-height:310px;overflow:auto}.monthly-day{display:grid;grid-template-columns:88px repeat(4,minmax(0,1fr));gap:7px;align-items:center;padding:9px;border-radius:10px;background:#ffffff06;font:10px 'DM Mono';color:var(--muted)}.monthly-day b{color:var(--text);font-weight:600}
 @media(max-width:600px){.monthly-cards{grid-template-columns:repeat(2,1fr)}.monthly-day{grid-template-columns:72px repeat(2,minmax(0,1fr))}.monthly-day span:nth-child(n+4){display:none}}
+
+/* Live local clock + time-of-day hero atmosphere */
+.hero{position:relative;isolation:isolate;overflow:visible}
+.hero-copy,.hero-art{position:relative;z-index:2}
+.time-atmosphere{position:absolute;z-index:1;inset:-38px -5vw -20px;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:center;opacity:.92}
+.time-atmosphere>span{position:absolute;left:5%;top:28%;font-size:clamp(55px,10vw,142px);font-weight:800;letter-spacing:-.09em;white-space:nowrap;color:#b6d9ff0b;text-shadow:0 0 70px #8ceef41a;animation:timeWordFloat 9s ease-in-out infinite alternate;transition:color 1.2s,text-shadow 1.2s}
+.time-atmosphere i{position:absolute;width:min(68vw,760px);height:min(68vw,760px);border-radius:50%;right:-6%;top:50%;transform:translateY(-50%);background:radial-gradient(circle,#65e7f21a 0, #a78bfa0b 38%,transparent 70%);filter:blur(10px);animation:timeGlow 8s ease-in-out infinite alternate;transition:background 1.2s}
+.live-time{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 17px;color:#aab7d8;font:10px 'DM Mono';letter-spacing:.12em}
+.live-time b{font-weight:500;color:#e9faff;margin-left:3px;font-size:12px;letter-spacing:.08em}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#65e7f2;box-shadow:0 0 12px #65e7f2;animation:livePulse 1.8s ease-in-out infinite}
+body.time-morning .time-atmosphere>span{color:#ffd99a13;text-shadow:0 0 75px #ffbf6825}
+body.time-morning .time-atmosphere i{background:radial-gradient(circle,#ffca7628 0,#f68f4c12 42%,transparent 70%)}
+body.time-afternoon .time-atmosphere>span{color:#79e9f013;text-shadow:0 0 75px #65e7f225}
+body.time-afternoon .time-atmosphere i{background:radial-gradient(circle,#65e7f222 0,#3e9dff13 42%,transparent 70%)}
+body.time-evening .time-atmosphere>span{color:#ff9bc51a;text-shadow:0 0 75px #ff83c733}
+body.time-evening .time-atmosphere i{background:radial-gradient(circle,#ff83c72b 0,#a78bfa1b 42%,transparent 70%)}
+body.time-night .time-atmosphere>span{color:#a78bfa19;text-shadow:0 0 80px #9277ff35}
+body.time-night .time-atmosphere i{background:radial-gradient(circle,#9277ff27 0,#233c8c1c 45%,transparent 70%)}
+@keyframes timeWordFloat{from{transform:translate3d(-10px,8px,0) scale(.98)}to{transform:translate3d(22px,-10px,0) scale(1.03)}}
+@keyframes timeGlow{from{opacity:.55;scale:.92}to{opacity:1;scale:1.08}}
+@keyframes livePulse{50%{opacity:.45;transform:scale(.78)}}
+@media(max-width:800px){.time-atmosphere{inset:-10px -10px 0}.time-atmosphere>span{left:0;top:12%;font-size:clamp(48px,12vw,92px)}.time-atmosphere i{width:85vw;height:85vw;right:0;top:28%}}
+@media(prefers-reduced-motion:reduce){.time-atmosphere>span,.time-atmosphere i,.live-dot{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 <header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="brandmark">M</span><span>MILO LAB<small>PLAY BEYOND ORDINARY</small></span></a><nav class="nav"><a href="#explore">Explore</a><a href="#myday">My Day</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a><a href="#explore" id="openMusicNav">Music</a></nav><span class="pill">BETA · 001</span></div></header>
 <main class="wrap">
-<section class="hero"><div class="hero-copy"><div class="welcome-line" id="welcomeLine">YOUR PERSONAL PLAYGROUND</div><div class="eyebrow">✦ A playground for curious minds</div><h1 id="welcomeTitle">Hello, <span class="gradient" id="welcomeName">Explorer</span>!</h1><p>Games, music, experiments and little moments of creativity — all in one place. Explore something new, make something yours, and stay a little longer.</p><div class="actions"><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div></div><div class="hero-art"><div class="orbit"></div><div class="planet" role="img" aria-label="Realistic rotating Earth with natural land, oceans, clouds and illuminated cities"><div class="earth-night"></div><div class="earth-shade"></div><div class="earth-atmosphere"></div></div><div class="float-tag tag-a">✦ LIVE EARTH · 3D</div><div class="float-tag tag-b">DAY / NIGHT · ROTATING</div><div class="float-tag tag-c">NASA SATELLITE TEXTURES</div></div></section>
+<section class="hero"><div class="time-atmosphere" aria-hidden="true"><span id="timeGreeting">Good morning</span><i></i></div><div class="hero-copy"><div class="welcome-line" id="welcomeLine">YOUR PERSONAL PLAYGROUND</div><div class="live-time" aria-live="off"><span class="live-dot"></span><span id="liveDate">LOADING DATE</span><b id="liveClock">00:00:00</b></div><div class="eyebrow">✦ A playground for curious minds</div><h1 id="welcomeTitle">Hello, <span class="gradient" id="welcomeName">Explorer</span>!</h1><p>Games, music, experiments and little moments of creativity — all in one place. Explore something new, make something yours, and stay a little longer.</p><div class="actions"><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div></div><div class="hero-art"><div class="orbit"></div><div class="planet" role="img" aria-label="Realistic rotating Earth with natural land, oceans, clouds and illuminated cities"><div class="earth-night"></div><div class="earth-shade"></div><div class="earth-atmosphere"></div></div><div class="float-tag tag-a">✦ LIVE EARTH · 3D</div><div class="float-tag tag-b">DAY / NIGHT · ROTATING</div><div class="float-tag tag-c">NASA SATELLITE TEXTURES</div></div></section>
 <section class="section" id="explore"><div class="section-head"><div><div class="eyebrow">01 / Discover</div><h2>Enter your playground.</h2></div><div class="sub">Pick a portal. Follow your curiosity.</div></div><div class="grid">
 <article class="feature glass"><div class="icon">🕹️</div><span class="arrow">↗</span><h3>Retro Arcade</h3><p>Quick games, pixel energy and high-score moments. Your next “one more try”.</p><span class="tag">PLAY · INTERACTIVE</span><button onclick="document.querySelector('#arcade').scrollIntoView({behavior:'smooth'})" aria-label="Open arcade"></button></article>
 <article class="feature glass music-feature">
@@ -214,7 +237,21 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 
 <script>
 const $=s=>document.querySelector(s);const toast=$('#toast');let toastTimer;function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
+
 $('#year').textContent=new Date().getFullYear();
+// Live local timestamp and animated greeting, refreshed without a page reload.
+function updateLiveTime(){
+ const now=new Date(),hour=now.getHours();
+ const period=hour<5?'night':hour<12?'morning':hour<17?'afternoon':hour<21?'evening':'night';
+ const greeting={morning:'Good Morning',afternoon:'Good Afternoon',evening:'Good Evening',night:'Good Night'}[period];
+ document.body.classList.remove('time-morning','time-afternoon','time-evening','time-night');
+ document.body.classList.add('time-'+period);
+ const greetingNode=$('#timeGreeting');if(greetingNode&&greetingNode.textContent!==greeting)greetingNode.textContent=greeting;
+ $('#liveDate').textContent=now.toLocaleDateString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+ $('#liveClock').textContent=now.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+updateLiveTime();setInterval(updateLiveTime,1000);
+
 // MILO LAB featured catalogue + compact player.
 const audio=$('#audio'),fileInput=$('#audioFile');let tracks=[],trackIndex=0,featuredTracks=[];
 const musicLibrary=$('#musicLibrary'),musicStatus=$('#musicStatus'),coverArt=$('#coverArt'),coverFallback=$('#coverFallback'),musicModal=$('#musicModal');

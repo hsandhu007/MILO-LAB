@@ -1,0 +1,182 @@
+[
+  {
+    "id": "public-1",
+    "file": "Beyond the world.mp3",
+    "name": "Beyond the World",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Beyond-the-World.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-2",
+    "file": "Blessed not lucky.mp3",
+    "name": "Blessed Not Lucky",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Blessed-Not-Lucky.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-3",
+    "file": "I still Remember.mp3",
+    "name": "I Still Remember",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/I-Still-Remember.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-4",
+    "file": "Miles between us.mp3",
+    "name": "Miles Between Us",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Miles-Between-Us.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-5",
+    "file": "Forever, You & I.mp3",
+    "name": "Forever, You & I",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Forever-you-and-I.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-6",
+    "file": "Somewhere in another life.mp3",
+    "name": "Somewhere in Another Life",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Somewhere-in-another-life.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-7",
+    "file": "Adhoori si kahani.mp3",
+    "name": "Adhoori Si Kahani",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Adhoori-si-kahani.JPG",
+    "lyrics": ""
+  },
+  {
+    "id": "public-8",
+    "file": "Back to you.mp3",
+    "name": "Back to You",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Back-to-you.JPG",
+    "lyrics": ""
+  },
+  {
+    "id": "public-9",
+    "file": "Bas tum aur main.mp3",
+    "name": "Bas Tum Aur Main",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Bas-tum-or-main.JPG",
+    "lyrics": ""
+  },
+  {
+    "id": "public-10",
+    "file": "Somewhere between forever.mp3",
+    "name": "Somewhere Between Forever",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Somewhere-between-forever.JPG",
+    "lyrics": ""
+  },
+  {
+    "id": "public-11",
+    "file": "The quiet way you love me.mp3",
+    "name": "The Quiet Way You Love Me",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/The-Quiet-way-you-love-me.JPG",
+    "lyrics": ""
+  },
+  {
+    "id": "public-12",
+    "file": "Soul to Soul.mp3",
+    "name": "Soul to Soul",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Soul-to-soul.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-13",
+    "file": "When you meet.mp3",
+    "name": "When You Meet",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/when-you-meet.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-14",
+    "file": "Love in a world of lies.mp3",
+    "name": "Love in a World of Lies",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Love-in-a-World-of-Lies.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-15",
+    "file": "Love is still alive.mp3",
+    "name": "Love Is Still Alive",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Love-Is-Still-Alive.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-16",
+    "file": "Nobody knows our story.mp3",
+    "name": "Nobody Knows Our Story",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Nobody-Knows-Our-Story.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-17",
+    "file": "Price of Promise.mp3",
+    "name": "Price of Promise",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Price-of-Promise.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-18",
+    "file": "Temporary people.mp3",
+    "name": "Temporary People",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Temporary-People.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-19",
+    "file": "The One Who Stayed.mp3",
+    "name": "The One Who Stayed",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/The-One-Who-Stayed.jpg",
+    "lyrics": ""
+  },
+  {
+    "id": "public-20",
+    "file": "Where the moon forgets.mp3",
+    "name": "Where the Moon Forgets",
+    "artist": "8 MILO Featured",
+    "album": "Exclusive Vol. 1",
+    "image": "images/Where-the-Moon-Forgets.jpg",
+    "lyrics": ""
+  }
+]

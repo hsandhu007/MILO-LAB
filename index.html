@@ -88,7 +88,9 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 @media(prefers-reduced-motion:reduce){.planet,.planet:before{animation:none}}
 
 /* Music controls live only inside the MILO Player Explore card */
-.music-feature{min-height:0;padding-bottom:18px}
+.music-feature{min-height:0;padding:22px 22px 18px}
+.music-feature h3{margin:14px 0 0}
+.music-feature .embedded-player{margin-top:16px}
 .music-feature .embedded-player{position:relative;z-index:2;margin-top:17px;padding:13px;border:1px solid #8feaf233;border-radius:17px;background:linear-gradient(135deg,#111a35cc,#080e22cc);box-shadow:inset 0 1px #ffffff12}
 .embedded-now{display:flex;align-items:center;gap:11px;min-width:0}
 .embedded-now .cover{width:48px;height:48px;flex:none;overflow:hidden;border:1px solid #a8b9ff30}
@@ -135,8 +137,6 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 <article class="feature glass"><div class="icon">🕹️</div><span class="arrow">↗</span><h3>Retro Arcade</h3><p>Quick games, pixel energy and high-score moments. Your next “one more try”.</p><span class="tag">PLAY · INTERACTIVE</span><button onclick="document.querySelector('#arcade').scrollIntoView({behavior:'smooth'})" aria-label="Open arcade"></button></article>
 <article class="feature glass music-feature">
  <div class="icon">🎧</div><span class="arrow">↗</span><h3>MILO Player</h3>
- <p>Bring your own music and keep it playing while you explore the lab.</p>
- <span class="tag">LISTEN · YOUR MUSIC</span>
  <div class="embedded-player">
   <div class="embedded-now">
    <div class="cover"><span id="coverFallback">♫</span><img id="coverArt" alt="Current song artwork"></div>

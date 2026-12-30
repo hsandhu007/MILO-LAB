@@ -87,6 +87,22 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 .earth-atmosphere{z-index:3;inset:-5px;border:5px solid #70cfff22;box-shadow:0 0 15px #60caff55,inset 0 0 13px #70cfff3b}
 @media(prefers-reduced-motion:reduce){.planet,.planet:before{animation:none}}
 
+/* Music controls live only inside the MILO Player Explore card */
+.music-feature{min-height:0;padding-bottom:18px}
+.music-feature .embedded-player{position:relative;z-index:2;margin-top:17px;padding:13px;border:1px solid #8feaf233;border-radius:17px;background:linear-gradient(135deg,#111a35cc,#080e22cc);box-shadow:inset 0 1px #ffffff12}
+.embedded-now{display:flex;align-items:center;gap:11px;min-width:0}
+.embedded-now .cover{width:48px;height:48px;flex:none;overflow:hidden;border:1px solid #a8b9ff30}
+.embedded-now .cover img{width:100%;height:100%;object-fit:cover;display:none}
+.embedded-now .track{min-width:0;flex:1}
+.embedded-now .track strong{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.embedded-now .track small{display:block;color:var(--muted);font-size:10px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.embedded-progress{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:center;gap:7px;margin-top:12px;color:var(--muted);font:9px 'DM Mono'}
+.embedded-progress input{width:100%;min-width:0;height:4px;accent-color:var(--cyan);cursor:pointer}
+.embedded-controls{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:11px}
+.embedded-controls .circle{width:34px;height:34px;flex:none}
+.embedded-controls .more-music-btn{margin-left:auto}
+.music-feature .tag{margin-top:14px}
+@media(max-width:540px){.music-feature{min-height:0}.embedded-controls{gap:6px}.embedded-controls .circle{width:32px;height:32px}.embedded-controls .more-music-btn{font-size:9px;padding:8px}}
 </style>
 </head>
 <body>
@@ -96,7 +112,25 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 <section class="hero"><div class="hero-copy"><div class="eyebrow">✦ A playground for curious minds</div><h1>Make room for <span class="gradient">wonder.</span></h1><p>Games, music, experiments and little moments of creativity — all in one place. Explore something new, make something yours, and stay a little longer.</p><div class="actions"><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div></div><div class="hero-art"><div class="orbit"></div><div class="planet" role="img" aria-label="Realistic rotating Earth with natural land, oceans, clouds and illuminated cities"><div class="earth-night"></div><div class="earth-shade"></div><div class="earth-atmosphere"></div></div><div class="float-tag tag-a">✦ LIVE EARTH · 3D</div><div class="float-tag tag-b">DAY / NIGHT · ROTATING</div><div class="float-tag tag-c">NASA SATELLITE TEXTURES</div></div></section>
 <section class="section" id="explore"><div class="section-head"><div><div class="eyebrow">01 / Discover</div><h2>Enter your playground.</h2></div><div class="sub">Pick a portal. Follow your curiosity.</div></div><div class="grid">
 <article class="feature glass"><div class="icon">🕹️</div><span class="arrow">↗</span><h3>Retro Arcade</h3><p>Quick games, pixel energy and high-score moments. Your next “one more try”.</p><span class="tag">PLAY · INTERACTIVE</span><button onclick="document.querySelector('#arcade').scrollIntoView({behavior:'smooth'})" aria-label="Open arcade"></button></article>
-<article class="feature glass"><div class="icon">🎧</div><span class="arrow">↗</span><h3>MILO Player</h3><p>Bring your own music and keep it playing while you explore the lab.</p><span class="tag">LISTEN · YOUR MUSIC</span><button onclick="openMusicModal()" aria-label="Open music player"></button></article>
+<article class="feature glass music-feature">
+ <div class="icon">🎧</div><span class="arrow">↗</span><h3>MILO Player</h3>
+ <p>Bring your own music and keep it playing while you explore the lab.</p>
+ <span class="tag">LISTEN · YOUR MUSIC</span>
+ <div class="embedded-player">
+  <div class="embedded-now">
+   <div class="cover"><span id="coverFallback">♫</span><img id="coverArt" alt="Current song artwork"></div>
+   <div class="track"><strong id="trackName">Your soundtrack starts here</strong><small id="trackInfo">8 MILO Featured · Choose a song</small></div>
+  </div>
+  <div class="embedded-progress"><span id="currentTime">0:00</span><input id="musicProgress" type="range" min="0" max="1000" value="0" aria-label="Song progress"><span id="duration">0:00</span></div>
+  <div class="embedded-controls">
+   <button class="circle" id="prevTrack" aria-label="Previous song">|◀</button>
+   <button class="circle play" id="playTrack" aria-label="Play or pause">▶</button>
+   <button class="circle" id="nextTrack" aria-label="Next song">▶|</button>
+   <button class="more-music-btn" id="moreMusic">♫ ALL MUSIC</button>
+  </div>
+ </div>
+ <audio id="audio" preload="metadata"></audio>
+</article>
 <article class="feature glass"><div class="icon">🌈</div><span class="arrow">↗</span><h3>Colour Lab</h3><p>Generate fresh colour palettes and copy a colour in one tap.</p><span class="tag">CREATE · DESIGN</span><button onclick="document.querySelector('#studio').scrollIntoView({behavior:'smooth'})" aria-label="Open colour lab"></button></article>
 <article class="feature glass"><div class="icon">⏳</div><span class="arrow">↗</span><h3>Focus Orbit</h3><p>A simple focus timer for deep work, study sessions and fresh starts.</p><span class="tag">FOCUS · RESET</span><button onclick="document.querySelector('#studio').scrollIntoView({behavior:'smooth'})" aria-label="Open focus timer"></button></article>
 <article class="feature glass"><div class="icon">✨</div><span class="arrow">↗</span><h3>Little Experiments</h3><p>Small interactive surprises. A space to keep adding new ideas.</p><span class="tag">EXPERIMENT · DISCOVER</span><button onclick="showToast('More experiments are coming to the lab.') " aria-label="Little experiments"></button></article>
@@ -116,14 +150,6 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
 <section class="section"><div class="glass" style="padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap"><div><div class="eyebrow">THE LAB IS YOURS</div><h2 style="margin:8px 0;font-size:25px">Curiosity looks good on you.</h2><p class="sub" style="margin:0">No account. No downloads. Just open and play.</p></div><a class="btn primary" href="#explore" style="text-decoration:none">Explore again ↑</a></div></section>
 </main>
 <footer class="wrap footer"><span>© <span id="year"></span> MILO LAB · MADE FOR CURIOSITY</span><span>Built for the web. Powered by imagination.</span></footer>
-<div class="player" id="player">
- <div class="cover"><span id="coverFallback">♫</span><img id="coverArt" alt="Album artwork"></div>
- <div class="track"><strong id="trackName">Your soundtrack starts here</strong><small id="trackInfo">8 MILO Featured · Select More Music</small>
-  <div class="mini-progress"><span id="currentTime">0:00</span><input id="musicProgress" type="range" min="0" max="1000" value="0" aria-label="Music progress"><span id="duration">0:00</span></div>
-  <audio id="audio" preload="metadata"></audio>
- </div>
- <div class="player-actions"><button class="circle" id="prevTrack" aria-label="Previous track">|◀</button><button class="circle play" id="playTrack" aria-label="Play or pause">▶</button><button class="circle" id="nextTrack" aria-label="Next track">▶|</button><button class="more-music-btn" id="moreMusic">♫ MORE MUSIC</button></div>
-</div>
 <div class="music-modal" id="musicModal" aria-hidden="true">
  <div class="music-modal-backdrop" id="musicModalBackdrop"></div>
  <section class="music-modal-panel glass" role="dialog" aria-modal="true" aria-labelledby="musicModalTitle">

@@ -180,13 +180,60 @@ body.time-night .time-atmosphere i{background:radial-gradient(circle,#9277ff27 0
 @keyframes livePulse{50%{opacity:.45;transform:scale(.78)}}
 @media(max-width:800px){.time-atmosphere{inset:-10px -10px 0}.time-atmosphere>span{left:0;top:12%;font-size:clamp(48px,12vw,92px)}.time-atmosphere i{width:85vw;height:85vw;right:0;top:28%}}
 @media(prefers-reduced-motion:reduce){.time-atmosphere>span,.time-atmosphere i,.live-dot{animation:none!important}}
+
+/* Animated landscape scenes that follow the visitor's local time */
+.hero{overflow:hidden;border-radius:30px}
+.hero-scene{position:absolute;z-index:0;inset:-20px -3vw -10px;overflow:hidden;pointer-events:none;opacity:.84;mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%)}
+.hero-scene svg{width:100%;height:100%;min-height:430px;display:block;filter:saturate(.85)}
+.hero-scene svg>g[class^="scene-"]{display:none}
+body.time-morning .scene-morning,body.time-afternoon .scene-afternoon,body.time-evening .scene-evening,body.time-night .scene-night{display:inline}
+.scene-clouds{animation:cloudDrift 42s linear infinite alternate;transform-box:fill-box}
+.scene-sun{transform-box:fill-box;transform-origin:center;animation:sunBreathe 6s ease-in-out infinite alternate}
+.sunset-sun{animation:sunsetSink 90s linear infinite alternate}
+.birds{animation:birdGlide 13s ease-in-out infinite alternate;transform-box:fill-box}
+.trees{transform-origin:50% 100%;animation:treeSway 5s ease-in-out infinite alternate;transform-box:fill-box}
+.lake-glimmer{animation:lakeSparkle 4s ease-in-out infinite alternate}
+.fireflies{animation:fireflyBlink 2.8s ease-in-out infinite alternate}
+body.time-night .trees{fill:#071d2b}
+body.time-night .birds{stroke:#d6e6ff;opacity:.6}
+@keyframes cloudDrift{to{transform:translateX(55px)}}
+@keyframes sunBreathe{to{transform:scale(1.07);filter:drop-shadow(0 0 22px #fff2b7)}}
+@keyframes sunsetSink{to{transform:translateY(28px)}}
+@keyframes birdGlide{to{transform:translate(45px,-12px)}}
+@keyframes treeSway{to{transform:rotate(1.2deg)}}
+@keyframes lakeSparkle{to{opacity:.8;transform:translateX(15px)}}
+@keyframes fireflyBlink{to{opacity:.2;filter:drop-shadow(0 0 8px #d8ffb0)}}
+@media(max-width:800px){.hero-scene{inset:0 -8vw 0;opacity:.56;mask-image:linear-gradient(90deg,#000,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000,transparent 100%)}.hero-scene svg{min-height:400px}}
+@media(prefers-reduced-motion:reduce){.hero-scene *{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 <header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="brandmark">M</span><span>MILO LAB<small>PLAY BEYOND ORDINARY</small></span></a><nav class="nav"><a href="#explore">Explore</a><a href="#myday">My Day</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a><a href="#explore" id="openMusicNav">Music</a></nav><span class="pill">BETA · 001</span></div></header>
 <main class="wrap">
-<section class="hero"><div class="time-atmosphere" aria-hidden="true"><span id="timeGreeting">Good morning</span><i></i></div><div class="hero-copy"><div class="welcome-line" id="welcomeLine">YOUR PERSONAL PLAYGROUND</div><div class="live-time" aria-live="off"><span class="live-dot"></span><span id="liveDate">LOADING DATE</span><b id="liveClock">00:00:00</b></div><div class="eyebrow">✦ A playground for curious minds</div><h1 id="welcomeTitle">Hello, <span class="gradient" id="welcomeName">Explorer</span>!</h1><p>Games, music, experiments and little moments of creativity — all in one place. Explore something new, make something yours, and stay a little longer.</p><div class="actions"><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div></div><div class="hero-art"><div class="orbit"></div><div class="planet" role="img" aria-label="Realistic rotating Earth with natural land, oceans, clouds and illuminated cities"><div class="earth-night"></div><div class="earth-shade"></div><div class="earth-atmosphere"></div></div><div class="float-tag tag-a">✦ LIVE EARTH · 3D</div><div class="float-tag tag-b">DAY / NIGHT · ROTATING</div><div class="float-tag tag-c">NASA SATELLITE TEXTURES</div></div></section>
+<section class="hero"><div class="hero-scene" aria-hidden="true">
+<svg viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" role="presentation">
+<defs>
+ <linearGradient id="morningSky" x2="0" y2="1"><stop stop-color="#4b8fbd"/><stop offset=".58" stop-color="#f5b77c"/><stop offset="1" stop-color="#f9d8a0"/></linearGradient>
+ <linearGradient id="daySky" x2="0" y2="1"><stop stop-color="#3b91d0"/><stop offset=".7" stop-color="#a9e5ed"/><stop offset="1" stop-color="#e0f5e8"/></linearGradient>
+ <linearGradient id="eveningSky" x2="0" y2="1"><stop stop-color="#443d78"/><stop offset=".5" stop-color="#e17b79"/><stop offset="1" stop-color="#f8b77d"/></linearGradient>
+ <linearGradient id="nightSky" x2="0" y2="1"><stop stop-color="#08152e"/><stop offset=".7" stop-color="#172c50"/><stop offset="1" stop-color="#274765"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#62b6c7" stop-opacity=".75"/><stop offset="1" stop-color="#142d48" stop-opacity=".92"/></linearGradient>
+ <radialGradient id="sunGlow"><stop stop-color="#fff5c9" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe0a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="scene-morning"><rect width="1400" height="520" fill="url(#morningSky)"/><circle cx="1050" cy="150" r="130" fill="url(#sunGlow)"/><circle class="scene-sun" cx="1050" cy="150" r="48" fill="#fff0bd"/><g class="scene-clouds" fill="#fff4df" opacity=".72"><path d="M180 150q8-32 42-25 14-45 63-30 27 9 29 36 37-4 42 28H180z"/><path d="M720 92q12-26 40-16 16-37 55-20 20 9 22 31 30-2 35 22H720z"/></g></g>
+<g class="scene-afternoon"><rect width="1400" height="520" fill="url(#daySky)"/><circle cx="1070" cy="105" r="140" fill="url(#sunGlow)"/><circle class="scene-sun" cx="1070" cy="105" r="53" fill="#fff5bf"/><g class="scene-clouds" fill="#fff" opacity=".72"><path d="M180 105q8-32 42-25 14-45 63-30 27 9 29 36 37-4 42 28H180z"/><path d="M710 170q12-26 40-16 16-37 55-20 20 9 22 31 30-2 35 22H710z"/></g></g>
+<g class="scene-evening"><rect width="1400" height="520" fill="url(#eveningSky)"/><circle cx="1030" cy="235" r="160" fill="url(#sunGlow)"/><circle class="scene-sun sunset-sun" cx="1030" cy="235" r="57" fill="#ffd19a"/><g class="scene-clouds" fill="#ffd4c1" opacity=".45"><path d="M180 125q8-32 42-25 14-45 63-30 27 9 29 36 37-4 42 28H180z"/><path d="M720 145q12-26 40-16 16-37 55-20 20 9 22 31 30-2 35 22H720z"/></g></g>
+<g class="scene-night"><rect width="1400" height="520" fill="url(#nightSky)"/><g fill="#fff" opacity=".85"><circle cx="140" cy="82" r="2"/><circle cx="260" cy="160" r="1.8"/><circle cx="420" cy="65" r="1.5"/><circle cx="580" cy="125" r="2"/><circle cx="720" cy="55" r="1.5"/><circle cx="890" cy="120" r="2"/><circle cx="1160" cy="60" r="1.8"/><circle cx="1290" cy="165" r="1.5"/><circle cx="1000" cy="210" r="1.5"/></g><circle cx="1060" cy="125" r="72" fill="#dce9ff" opacity=".13"/><path d="M1085 67a63 63 0 1 0 44 104 70 70 0 0 1-44-104" fill="#f2f0d9"/><g class="fireflies" fill="#d8ffb0"><circle cx="180" cy="340" r="3"/><circle cx="350" cy="390" r="2.5"/><circle cx="1180" cy="360" r="3"/><circle cx="1300" cy="315" r="2"/></g></g>
+<path d="M0 300Q180 235 350 290T700 275T1050 285T1400 250V520H0Z" fill="#234c49" opacity=".8"/>
+<path d="M0 340Q190 300 380 337T760 320T1100 334T1400 305V520H0Z" fill="#183e39"/>
+<path d="M0 370Q240 335 470 365T930 355T1400 360V520H0Z" fill="url(#lake)"/>
+<path d="M0 385Q230 352 480 382T950 374T1400 378" fill="none" stroke="#c2f3e6" stroke-opacity=".38" stroke-width="3"/>
+<g class="lake-glimmer" fill="none" stroke="#e5fff0" stroke-linecap="round" opacity=".45"><path d="M180 420h170M540 450h240M970 410h190M1130 470h120" stroke-width="3"/><path d="M80 475h110M390 405h90M820 490h150" stroke-width="2"/></g>
+<g class="trees" fill="#102f2b"><path d="M65 380V230h12v150zM32 285l39-92 40 92H32zM40 320l31-78 34 78H40z"/><path d="M1290 380V210h13v170zM1250 270l46-105 49 105h-95zM1258 315l38-88 42 88h-80z"/><path d="M210 366V280h8v86zM186 315l28-65 31 65h-59zM1160 366V275h9v91zM1134 315l30-72 33 72h-63z"/></g>
+<g class="birds" fill="none" stroke="#172e39" stroke-width="3.5" stroke-linecap="round"><path d="M400 165q17-18 34 0 17-18 34 0"/><path d="M465 195q12-13 24 0 12-13 24 0"/><path d="M560 145q14-15 28 0 14-15 28 0"/></g>
+<path d="M0 498Q250 465 480 500T940 492T1400 480V520H0Z" fill="#0b292b" opacity=".7"/>
+</svg></div><div class="time-atmosphere" aria-hidden="true"><span id="timeGreeting">Good morning</span><i></i></div><div class="hero-copy"><div class="welcome-line" id="welcomeLine">YOUR PERSONAL PLAYGROUND</div><div class="live-time" aria-live="off"><span class="live-dot"></span><span id="liveDate">LOADING DATE</span><b id="liveClock">00:00:00</b></div><div class="eyebrow">✦ A playground for curious minds</div><h1 id="welcomeTitle">Hello, <span class="gradient" id="welcomeName">Explorer</span>!</h1><p>Games, music, experiments and little moments of creativity — all in one place. Explore something new, make something yours, and stay a little longer.</p><div class="actions"><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div></div><div class="hero-art"><div class="orbit"></div><div class="planet" role="img" aria-label="Realistic rotating Earth with natural land, oceans, clouds and illuminated cities"><div class="earth-night"></div><div class="earth-shade"></div><div class="earth-atmosphere"></div></div><div class="float-tag tag-a">✦ LIVE EARTH · 3D</div><div class="float-tag tag-b">DAY / NIGHT · ROTATING</div><div class="float-tag tag-c">NASA SATELLITE TEXTURES</div></div></section>
 <section class="section" id="explore"><div class="section-head"><div><div class="eyebrow">01 / Discover</div><h2>Enter your playground.</h2></div><div class="sub">Pick a portal. Follow your curiosity.</div></div><div class="grid">
 <article class="feature glass"><div class="icon">🕹️</div><span class="arrow">↗</span><h3>Retro Arcade</h3><p>Quick games, pixel energy and high-score moments. Your next “one more try”.</p><span class="tag">PLAY · INTERACTIVE</span><button onclick="document.querySelector('#arcade').scrollIntoView({behavior:'smooth'})" aria-label="Open arcade"></button></article>
 <article class="feature glass music-feature">

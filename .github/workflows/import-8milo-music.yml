@@ -1,0 +1,69 @@
+name: Import 8-MILO music
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-music:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out MILO-LAB
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check out private 8-MILO source
+        uses: actions/checkout@v4
+        with:
+          repository: hsandhu007/8-MILO
+          ref: main
+          token: ${{ secrets.SOURCE_8MILO_TOKEN }}
+          path: source
+          persist-credentials: false
+
+      - name: Copy songs and artwork
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p music/songs music/images
+          find source/www/assets/songs -maxdepth 1 -type f -iname '*.mp3' -exec cp -f {} music/songs/ \;
+          cp -f source/www/assets/images/* music/images/
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          source_catalog = Path("source/www/assets/songs/catalog.json")
+          catalog = json.loads(source_catalog.read_text(encoding="utf-8"))
+          for track in catalog:
+              audio = Path("music/songs") / track["file"]
+              if not audio.is_file():
+                  raise SystemExit(f"Missing audio file: {audio}")
+              image_name = Path(track["image"]).name
+              artwork = Path("music/images") / image_name
+              if not artwork.is_file():
+                  raise SystemExit(f"Missing artwork: {artwork}")
+              track["image"] = f"images/{image_name}"
+
+          Path("music/catalog.json").write_text(
+              json.dumps(catalog, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print(f"Validated and prepared {len(catalog)} tracks.")
+          PY
+
+      - name: Commit and push imported music
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add music/
+          if git diff --cached --quiet; then
+            echo "Music files are already up to date."
+            exit 0
+          fi
+          git commit -m "Import 8-MILO music library"
+          git push origin HEAD:main

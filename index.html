@@ -121,11 +121,11 @@ body.arcade-playing #gamePlay{overscroll-behavior:contain}
    <div class="cover"><span id="coverFallback">♫</span><img id="coverArt" alt="Current song artwork"></div>
    <div class="track"><strong id="trackName">Your soundtrack starts here</strong><small id="trackInfo">8 MILO Featured · Choose a song</small></div>
   </div>
-  <div class="embedded-progress"><span id="currentTime">0:00</span><input id="musicProgress" type="range" min="0" max="1000" value="0" aria-label="Song progress"><span id="duration">0:00</span></div>
+  <div class="embedded-progress"><span id="currentTime" aria-label="Elapsed time">0:00</span><input id="musicProgress" type="range" min="0" max="1000" value="0" aria-label="Song progress"><span id="duration" aria-label="Total duration">0:00</span></div>
   <div class="embedded-controls">
-   <button class="circle" id="prevTrack" aria-label="Previous song">|◀</button>
-   <button class="circle play" id="playTrack" aria-label="Play or pause">▶</button>
-   <button class="circle" id="nextTrack" aria-label="Next song">▶|</button>
+   <button class="circle" id="prevTrack" aria-label="Previous song" title="Previous song">|◀</button>
+   <button class="circle play" id="playTrack" aria-label="Play or pause" title="Play or pause">▶</button>
+   <button class="circle" id="nextTrack" aria-label="Next song" title="Next song">▶|</button>
    <button class="more-music-btn" id="moreMusic">♫ ALL MUSIC</button>
   </div>
  </div>
@@ -194,13 +194,13 @@ async function loadFeaturedCatalogue(){
  }catch(error){musicStatus.textContent='Could not load music catalogue: '+error.message;musicLibrary.innerHTML='<div class="glass" style="padding:18px;color:var(--muted)">Music catalogue could not load. Please refresh the page.</div>'}
 }
 loadFeaturedCatalogue();
-fileInput.addEventListener('change',e=>{const added=[...e.target.files].map(f=>({id:'local-'+f.name+'-'+Date.now(),name:f.name.replace(/\\.[^.]+$/,''),artist:'LOCAL DEVICE',url:URL.createObjectURL(f),art:'',source:'local'}));tracks.push(...added);loadTrack(tracks.length-added.length,true);showToast(added.length+' track(s) added from your device.');fileInput.value=''});
+// Local file import is not shown in this player card; featured tracks play from the catalogue.
 $('#playTrack').onclick=()=>{if(!tracks.length){openMusicModal();return}if(audio.paused)audio.play().catch(()=>showToast('This track could not be played.'));else audio.pause()};
 $('#nextTrack').onclick=()=>loadTrack(trackIndex+1,true);$('#prevTrack').onclick=()=>{if(audio.currentTime>3){audio.currentTime=0;return}loadTrack(trackIndex-1,true)};
 audio.onended=()=>tracks.length>1?loadTrack(trackIndex+1,true):($('#playTrack').textContent='▶');
-audio.onpause=()=>$('#playTrack').textContent='▶';audio.onplay=()=>$('#playTrack').textContent='Ⅱ';audio.onerror=()=>{showToast('Unable to load this audio file.');$('#playTrack').textContent='▶'};
+audio.onpause=()=>{$('#playTrack').textContent='▶';$('#playTrack').title='Play'};audio.onplay=()=>{$('#playTrack').textContent='Ⅱ';$('#playTrack').title='Pause'};audio.onerror=()=>{showToast('Unable to load this audio file.');$('#playTrack').textContent='▶'};
 audio.ontimeupdate=updateProgress;audio.onloadedmetadata=updateProgress;$('#musicProgress').oninput=e=>{if(audio.duration)audio.currentTime=(+e.target.value/1000)*audio.duration};
-$('#volume').oninput=e=>audio.volume=+e.target.value;audio.volume=.75;
+audio.volume=.75;
 // Colour generator
 let palette=[];function randomPalette(){palette=Array.from({length:5},()=>{const h=Math.floor(Math.random()*360),s=55+Math.floor(Math.random()*35),l=48+Math.floor(Math.random()*18);return hslHex(h,s,l)});$('#swatches').innerHTML=palette.map(c=>'<button class="swatch" title="'+c+'" data-color="'+c+'" style="background:'+c+'"></button>').join('');$('#swatches').querySelectorAll('button').forEach(b=>b.onclick=()=>{navigator.clipboard?.writeText(b.dataset.color);showToast(b.dataset.color+' copied')})}function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))))).toString(16).padStart(2,'0');return '#'+f(0)+f(8)+f(4)}randomPalette();$('#newPalette').onclick=randomPalette;$('#copyPalette').onclick=()=>{navigator.clipboard?.writeText(palette.join(', ')).then(()=>showToast('Palette copied.')).catch(()=>showToast(palette.join(' ')))};
 // Focus timer

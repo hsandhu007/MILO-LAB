@@ -183,8 +183,9 @@ body.time-night .time-atmosphere i{background:radial-gradient(circle,#9277ff27 0
 
 /* Animated landscape scenes that follow the visitor's local time */
 .hero{overflow:visible}
-.hero-scene{position:absolute;z-index:0;inset:-20px -3vw -10px;overflow:hidden;border-radius:30px;pointer-events:none;opacity:.84;mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%)}
-.hero-scene svg{width:100%;height:100%;min-height:430px;display:block;filter:saturate(.85)}
+.hero-scene{position:absolute;z-index:0;inset:-48px -7vw -42px;overflow:hidden;border-radius:30px;pointer-events:none;opacity:1;mask-image:none;-webkit-mask-image:none;background:#142b42;box-shadow:inset 0 0 90px #07101c88}
+.hero-scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,10,22,.42),rgba(5,10,22,.08) 46%,transparent 78%),linear-gradient(0deg,rgba(5,10,22,.22),transparent 48%)}
+.hero-scene svg{width:100%;height:100%;min-height:560px;display:block;filter:saturate(1.3) contrast(1.08)}
 .hero-scene svg>g[class^="scene-"]{display:none}
 body.time-morning .scene-morning,body.time-afternoon .scene-afternoon,body.time-evening .scene-evening,body.time-night .scene-night{display:inline}
 .scene-clouds{animation:cloudDrift 42s linear infinite alternate;transform-box:fill-box}
@@ -193,7 +194,10 @@ body.time-morning .scene-morning,body.time-afternoon .scene-afternoon,body.time-
 .birds{animation:birdGlide 13s ease-in-out infinite alternate;transform-box:fill-box}
 .trees{transform-origin:50% 100%;animation:treeSway 5s ease-in-out infinite alternate;transform-box:fill-box}
 .lake-glimmer{animation:lakeSparkle 4s ease-in-out infinite alternate}
-.fireflies{animation:fireflyBlink 2.8s ease-in-out infinite alternate}
+.fireflies{animation:fireflyBlink 2.8s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #e5ff9a)}
+.scene-night>circle,.scene-night>g[fill="#fff"] circle{animation:starTwinkle 2.4s ease-in-out infinite alternate}
+.scene-night>circle{filter:drop-shadow(0 0 9px #dce9ff)}
+@keyframes starTwinkle{from{opacity:.35}to{opacity:1}}
 body.time-night .trees{fill:#071d2b}
 body.time-night .birds{stroke:#d6e6ff;opacity:.6}
 @keyframes cloudDrift{to{transform:translateX(55px)}}
@@ -203,7 +207,7 @@ body.time-night .birds{stroke:#d6e6ff;opacity:.6}
 @keyframes treeSway{to{transform:rotate(1.2deg)}}
 @keyframes lakeSparkle{to{opacity:.8;transform:translateX(15px)}}
 @keyframes fireflyBlink{to{opacity:.2;filter:drop-shadow(0 0 8px #d8ffb0)}}
-@media(max-width:800px){.hero-scene{inset:0 -8vw 0;opacity:.56;mask-image:linear-gradient(90deg,#000,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000,transparent 100%)}.hero-scene svg{min-height:400px}}
+@media(max-width:800px){.hero-scene{inset:-20px -8vw -20px;opacity:.98}.hero-scene:after{background:linear-gradient(90deg,rgba(5,10,22,.34),rgba(5,10,22,.05) 75%),linear-gradient(0deg,rgba(5,10,22,.18),transparent 50%)}.hero-scene svg{min-height:560px}}
 @media(prefers-reduced-motion:reduce){.hero-scene *{animation:none!important}}
 </style>
 </head>

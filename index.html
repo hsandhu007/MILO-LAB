@@ -230,13 +230,52 @@ body.time-night .birds{stroke:#d6e6ff;opacity:.6}
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr) 115px;min-height:570px;padding:115px 12px 34px;gap:0}.hero-scene{inset:0 -5vw 0}.hero-scene canvas{min-height:570px}.hero-art{width:135px;height:180px;transform:scale(.54);transform-origin:center right}.time-atmosphere{left:14px;top:20px}.hero-copy{align-self:end}.hero-copy h1{font-size:clamp(38px,8vw,54px)}}
 @media(max-width:540px){.hero{min-height:650px;grid-template-columns:minmax(0,1fr) 84px;padding:105px 5px 25px;gap:0}.hero-scene canvas{min-height:650px}.hero-art{width:105px;height:145px;transform:scale(.4);transform-origin:center right}.hero-art .float-tag{display:none}.hero-copy{grid-column:1 / -1;max-width:100%;padding-right:4px}.hero-copy h1{font-size:clamp(38px,11vw,52px)}.hero-copy p{font-size:14px;line-height:1.55}.hero-copy .actions{margin-top:17px}.time-atmosphere>span{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.time-atmosphere>span{animation:none}}
+ 
+/* Colourful live weather hero */
+.weather-hero{position:relative;isolation:isolate;display:block;min-height:510px;margin:48px 0 30px;padding:30px clamp(20px,4vw,48px);overflow:hidden;border:1px solid #ffffff26;border-radius:32px;background:linear-gradient(125deg,#1c3970 0%,#345a9d 35%,#855a9c 72%,#df8b83 115%);box-shadow:0 28px 85px #0005,inset 0 1px #ffffff35}
+.weather-backdrop{position:absolute;z-index:-1;inset:0;overflow:hidden;background:radial-gradient(ellipse at 18% 12%,#ffdf8b75,transparent 34%),radial-gradient(ellipse at 86% 30%,#f7a9d477,transparent 35%),linear-gradient(145deg,#244c86aa,#654b89aa 55%,#e28a79aa)}
+.weather-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.45;animation:weatherFloat 12s ease-in-out infinite alternate}
+.orb-sun{width:240px;height:240px;right:10%;top:4%;background:radial-gradient(circle,#fff9c8,#ffb45d55 48%,transparent 70%);filter:blur(9px)}
+.orb-blue{width:340px;height:340px;left:-130px;bottom:-190px;background:#50d8ff88;animation-delay:-5s}
+.orb-pink{width:280px;height:280px;right:-100px;bottom:-160px;background:#ff79bd88;animation-delay:-8s}
+.weather-cloud{position:absolute;width:170px;height:48px;border-radius:50px;background:#ffffff19;filter:blur(2px);animation:weatherCloud 30s linear infinite}
+.weather-cloud:before,.weather-cloud:after{content:"";position:absolute;bottom:8px;border-radius:50%;background:inherit}.weather-cloud:before{width:75px;height:75px;left:25px}.weather-cloud:after{width:58px;height:58px;right:20px}
+.cloud-one{top:18%;left:8%}.cloud-two{top:42%;right:12%;transform:scale(.7);animation-duration:38s;animation-direction:reverse}
+@keyframes weatherFloat{to{transform:translate(30px,-25px) scale(1.12)}}@keyframes weatherCloud{to{translate:65px 0}}
+.weather-topline,.weather-main,.weather-metrics,.weather-bottom{position:relative;z-index:1}
+.weather-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.weather-hero .eyebrow{color:#fff9d8}.weather-location{font-size:clamp(23px,3.2vw,34px);font-weight:800;letter-spacing:-.05em;margin-top:8px}.weather-updated{font:10px 'DM Mono';letter-spacing:.13em;color:#ffffffb8;margin-top:7px}
+.weather-refresh{border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:999px;padding:10px 15px;backdrop-filter:blur(12px);font-size:11px;font-weight:700}
+.weather-main{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0 26px}
+.weather-now{display:grid;grid-template-columns:auto auto;column-gap:18px;align-items:center}
+.weather-icon{grid-row:span 2;font-size:clamp(65px,10vw,112px);filter:drop-shadow(0 12px 18px #101b4a55);animation:weatherIconFloat 4s ease-in-out infinite alternate}
+@keyframes weatherIconFloat{to{transform:translateY(-9px) rotate(4deg)}}
+.weather-temp{font-size:clamp(68px,10vw,112px);font-weight:800;line-height:.9;letter-spacing:-.09em;text-shadow:0 8px 30px #18265055}.weather-temp sup{font-size:.25em;vertical-align:top;letter-spacing:0;margin-left:5px}
+.weather-description{font-size:18px;font-weight:800;margin-top:9px}.weather-feels{grid-column:2;color:#ffffffc9;font-size:12px;margin-top:5px}
+.weather-side{min-width:220px;padding:20px;border:1px solid #ffffff35;border-radius:22px;background:#18244a35;backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffff24}
+.weather-day{font:10px 'DM Mono';letter-spacing:.15em;color:#ffffffbd}.weather-highlow{display:flex;gap:22px;margin:15px 0;font-size:12px;color:#ffffffc9}.weather-highlow b{color:white;font-size:19px;margin-left:5px}
+.weather-sunline{display:grid;gap:9px;font-size:11px;color:#ffffffd4}.weather-sunline b{float:right;color:white}
+.weather-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.weather-metric{padding:15px 16px;border:1px solid #ffffff30;border-radius:17px;background:#17244b38;backdrop-filter:blur(15px);box-shadow:inset 0 1px #ffffff1c}
+.weather-metric span{display:block;font:9px 'DM Mono';letter-spacing:.08em;color:#ffffffb8}.weather-metric b{display:block;font-size:20px;margin-top:8px}
+.weather-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}.weather-bottom>span{margin-right:auto;color:#ffffffb8;font-size:11px}
+@media(max-width:650px){.weather-hero{margin:25px 0 15px;padding:22px 17px;min-height:0;border-radius:25px}.weather-main{align-items:flex-start;flex-direction:column;padding:22px 0 18px;gap:18px}.weather-now{column-gap:12px}.weather-icon{font-size:66px}.weather-temp{font-size:76px}.weather-side{width:100%;min-width:0;padding:15px}.weather-metrics{grid-template-columns:repeat(2,1fr);gap:8px}.weather-metric{padding:12px}.weather-metric b{font-size:17px}.weather-bottom>span{width:100%;margin-bottom:5px}.weather-refresh{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.weather-orb,.weather-cloud,.weather-icon{animation:none!important}}
+
 </style>
 </head>
 <body>
 <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
 <header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="brandmark">M</span><span>MILO LAB<small>PLAY BEYOND ORDINARY</small></span></a><nav class="nav"><a href="#explore">Explore</a><a href="#myday">My Day</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a><a href="#explore" id="openMusicNav">Music</a></nav><span class="pill">BETA · 001</span></div></header>
 <main class="wrap">
-<section class="hero"><div class="hero-scene" aria-hidden="true"><canvas id="cinematicLake"></canvas></div><div class="time-atmosphere" aria-hidden="true"><span id="timeGreeting">Good morning</span><i></i></div><div class="hero-copy"><div class="welcome-line" id="welcomeLine">YOUR PERSONAL PLAYGROUND</div><div class="live-time" aria-live="off"><span class="live-dot"></span><span id="liveDate">LOADING DATE</span><b id="liveClock">00:00:00</b></div><div class="eyebrow">✦ A playground for curious minds</div><h1 id="welcomeTitle">Hello, <span class="gradient" id="welcomeName">Explorer</span>!</h1><p>Games, music, experiments and little moments of creativity — all in one place. Explore something new, make something yours, and stay a little longer.</p><div class="actions"><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div></div><div class="hero-art"><div class="orbit"></div><div class="planet" role="img" aria-label="Realistic rotating Earth with natural land, oceans, clouds and illuminated cities"><div class="earth-night"></div><div class="earth-shade"></div><div class="earth-atmosphere"></div></div><div class="float-tag tag-a">✦ LIVE EARTH · 3D</div><div class="float-tag tag-b">DAY / NIGHT · ROTATING</div><div class="float-tag tag-c">NASA SATELLITE TEXTURES</div></div></section>
+<section class="hero weather-hero" aria-label="Local weather">
+ <div class="weather-backdrop" aria-hidden="true"><div class="weather-orb orb-sun"></div><div class="weather-orb orb-blue"></div><div class="weather-orb orb-pink"></div><div class="weather-cloud cloud-one"></div><div class="weather-cloud cloud-two"></div></div>
+ <div class="weather-topline"><div><div class="eyebrow">✦ YOUR LOCAL FORECAST</div><div class="weather-location" id="weatherLocation">Finding your location…</div><div class="weather-updated" id="weatherUpdated">LIVE WEATHER · VISITOR LOCATION</div></div><button class="weather-refresh" id="weatherRefresh" type="button" aria-label="Refresh weather">↻ Refresh</button></div>
+ <div class="weather-main"><div class="weather-now"><div class="weather-icon" id="weatherIcon" aria-hidden="true">🌤️</div><div class="weather-temp"><span id="weatherTemp">--</span><sup>°C</sup></div><div class="weather-description" id="weatherDescription">Getting current conditions</div><div class="weather-feels" id="weatherFeels">Please allow location access</div></div>
+ <div class="weather-side"><div class="weather-day" id="weatherDay">LOCAL WEATHER</div><div class="weather-highlow"><span>H <b id="weatherHigh">--°</b></span><span>L <b id="weatherLow">--°</b></span></div><div class="weather-sunline"><span>☀ Sunrise <b id="weatherSunrise">--:--</b></span><span>☾ Sunset <b id="weatherSunset">--:--</b></span></div></div></div>
+ <div class="weather-metrics"><div class="weather-metric"><span>💧 HUMIDITY</span><b id="weatherHumidity">--%</b></div><div class="weather-metric"><span>💨 WIND</span><b id="weatherWind">-- km/h</b></div><div class="weather-metric"><span>🌡️ FEELS LIKE</span><b id="weatherMetricFeels">--°C</b></div><div class="weather-metric"><span>☀ UV INDEX</span><b id="weatherUv">--</b></div></div>
+ <div class="weather-bottom"><span id="weatherStatus">Weather for your current location</span><a class="btn primary" href="#explore" style="text-decoration:none">Explore the lab ↗</a><a class="btn" href="#arcade" style="text-decoration:none">Play a game</a></div>
+</section>
 <section class="section" id="explore"><div class="section-head"><div><div class="eyebrow">01 / Discover</div><h2>Enter your playground.</h2></div><div class="sub">Pick a portal. Follow your curiosity.</div></div><div class="grid">
 <article class="feature glass"><div class="icon">🕹️</div><span class="arrow">↗</span><h3>Retro Arcade</h3><p>Quick games, pixel energy and high-score moments. Your next “one more try”.</p><span class="tag">PLAY · INTERACTIVE</span><button onclick="document.querySelector('#arcade').scrollIntoView({behavior:'smooth'})" aria-label="Open arcade"></button></article>
 <article class="feature glass music-feature">
@@ -289,18 +328,7 @@ body.time-night .birds{stroke:#d6e6ff;opacity:.6}
 const $=s=>document.querySelector(s);const toast=$('#toast');let toastTimer;function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
 
 $('#year').textContent=new Date().getFullYear();
-// Live local timestamp and animated greeting, refreshed without a page reload.
-function updateLiveTime(){
- const now=new Date(),hour=now.getHours();
- const period=hour<5?'night':hour<12?'morning':hour<17?'afternoon':hour<21?'evening':'night';
- const greeting={morning:'Good Morning',afternoon:'Good Afternoon',evening:'Good Evening',night:'Good Night'}[period];
- document.body.classList.remove('time-morning','time-afternoon','time-evening','time-night');
- document.body.classList.add('time-'+period);
- const greetingNode=$('#timeGreeting');if(greetingNode&&greetingNode.textContent!==greeting)greetingNode.textContent=greeting;
- $('#liveDate').textContent=now.toLocaleDateString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
- $('#liveClock').textContent=now.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-}
-updateLiveTime();setInterval(updateLiveTime,1000);
+// The hero now uses live weather for each visitor's location.
 
 // MILO LAB featured catalogue + compact player.
 const audio=$('#audio'),fileInput=$('#audioFile');let tracks=[],trackIndex=0,featuredTracks=[];
@@ -356,44 +384,30 @@ by('mdMonth').value=today().slice(0,7);by('mdWaterGoal').onchange=()=>{const n=N
 </script>
 <script src="./games.js"></script>
 <script>
-// Cinematic lakeside canvas: follows the same visitor-local clock as the live timestamp.
+// Local weather via browser geolocation and the free Open-Meteo API.
 (()=>{
- const canvas=document.getElementById('cinematicLake');if(!canvas)return;const ctx=canvas.getContext('2d');let W=0,H=0,dpr=1,t=0,last=0,wind=1,px=0,py=0,targetX=0,targetY=0;
- const palettes={
- morning:{sky:[[44,78,130],[158,145,178],[255,198,148]],sun:[255,240,200],glow:[255,190,110],far:[95,108,140],mid:[66,86,112],near:[38,62,74],ground:[34,60,52],tree:[22,46,40],leaf:[45,82,62],water:[120,130,155],["bottom"]:[28,42,62],cloud:[255,224,198],stars:0,mist:.42},
- afternoon:{sky:[[36,112,198],[104,178,232],[210,234,248]],sun:[255,252,232],glow:[255,242,190],far:[112,146,178],mid:[76,118,142],near:[44,88,86],ground:[48,96,56],tree:[26,68,38],leaf:[56,118,56],water:[96,162,210],bottom:[28,76,120],cloud:[255,255,255],stars:0,mist:.1},
- evening:{sky:[[28,28,68],[142,68,96],[255,138,76]],sun:[255,200,120],glow:[255,102,54],far:[76,54,84],mid:[54,38,62],near:[34,28,42],ground:[32,30,38],tree:[18,22,28],leaf:[42,36,44],water:[182,92,82],bottom:[26,22,42],cloud:[255,152,108],stars:.18,mist:.2},
- night:{sky:[[5,10,24],[12,24,48],[22,42,72]],sun:[235,242,255],glow:[120,165,255],far:[20,32,52],mid:[14,24,40],near:[10,18,30],ground:[10,22,28],tree:[6,14,20],leaf:[14,28,36],water:[22,40,68],bottom:[6,12,24],cloud:[58,76,112],stars:1,mist:.18}};
- let mode='morning',from=palettes.morning,to=palettes.morning,blend=1;
- const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),rgb=(a)=>'rgb('+a.map(Math.round).join(',')+')';
- function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
- new ResizeObserver(resize).observe(canvas);resize();
- const stars=Array.from({length:150},()=>({x:Math.random(),y:Math.random()*.58,r:.5+Math.random()*1.5,p:Math.random()*6.28}));
- const clouds=Array.from({length:8},(_,i)=>({x:i/7,y:.12+Math.random()*.22,s:.55+Math.random()*.8,v:5+Math.random()*10}));
- const birds=Array.from({length:11},()=>({x:Math.random(),y:.12+Math.random()*.3,v:.018+Math.random()*.025,p:Math.random()*6.28}));
- const fireflies=Array.from({length:36},()=>({x:Math.random(),y:.55+Math.random()*.38,p:Math.random()*6.28}));
- const treeX=[.025,.07,.12,.18,.25,.34,.69,.77,.84,.91,.97];
- function syncMode(){const next=['morning','afternoon','evening','night'].find(x=>document.body.classList.contains('time-'+x))||'morning';if(next!==mode){mode=next;from={...to};to=palettes[mode];blend=0}}
- function mountain(base,amp,freq,seed,color,shift){ctx.beginPath();ctx.moveTo(-20,H);for(let x=-20;x<=W+20;x+=Math.max(12,W/70)){const n=(x-shift)*freq,y=base-(Math.sin(n+seed)*amp*.55+Math.sin(n*2.1+seed*1.7)*amp*.28+Math.sin(n*4.3+seed*.5)*amp*.12);ctx.lineTo(x,y)}ctx.lineTo(W+20,H);ctx.closePath();ctx.fillStyle=rgb(color);ctx.fill()}
- function tree(x,base,h,w,reflect=false){ctx.save();ctx.translate(x+px*18,base);if(reflect)ctx.scale(1,-.72);ctx.fillStyle=rgb(state.tree);ctx.fillRect(-2,-h*.18,4,h*.2);for(let i=0;i<4;i++){let y=-h*(.18+i*.14),ww=w*(1-i*.17);ctx.beginPath();ctx.moveTo(Math.sin(t+ x)*4,y-h*.34);ctx.lineTo(-ww,y);ctx.lineTo(ww,y);ctx.closePath();ctx.fillStyle=rgb(i%2?state.leaf:state.tree);ctx.fill()}ctx.restore()}
- function draw(now){const dt=Math.min(.04,(now-last)/1000||.016);last=now;t+=dt;syncMode();blend=Math.min(1,blend+dt*.48);const k=blend;const state={sky:from.sky.map((v,i)=>mix(v,to.sky[i],k)),sun:mix(from.sun,to.sun,k),glow:mix(from.glow,to.glow,k),far:mix(from.far,to.far,k),mid:mix(from.mid,to.mid,k),near:mix(from.near,to.near,k),ground:mix(from.ground,to.ground,k),tree:mix(from.tree,to.tree,k),leaf:mix(from.leaf,to.leaf,k),water:mix(from.water,to.water,k),bottom:mix(from.bottom||from.water,to.bottom||to.water,k),cloud:mix(from.cloud,to.cloud,k),stars:from.stars+(to.stars-from.stars)*k,mist:from.mist+(to.mist-from.mist)*k};px+=(targetX-px)*dt*2;py+=(targetY-py)*dt*2;const horizon=H*.61+py*10;
- let g=ctx.createLinearGradient(0,0,0,horizon);g.addColorStop(0,rgb(state.sky[0]));g.addColorStop(.56,rgb(state.sky[1]));g.addColorStop(1,rgb(state.sky[2]));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- stars.forEach(s=>{let a=state.stars*(.35+.65*Math.sin(t*2+s.p));if(a>.02){ctx.fillStyle='rgba(255,255,255,'+a+')';ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,6.28);ctx.fill()}});
- const sx=W*(mode==='morning'?.24:mode==='afternoon'?.68:mode==='evening'?.78:.32),sy=H*(mode==='morning'?.42:mode==='afternoon'?.17:mode==='evening'?.49:.2),sr=mode==='night'?24:36;let glow=ctx.createRadialGradient(sx,sy,4,sx,sy,sr*6);glow.addColorStop(0,rgb(state.glow));glow.addColorStop(1,'transparent');ctx.fillStyle=glow;ctx.fillRect(sx-sr*6,sy-sr*6,sr*12,sr*12);ctx.fillStyle=rgb(state.sun);ctx.beginPath();ctx.arc(sx,sy,sr,0,6.28);ctx.fill();
- clouds.forEach(c=>{c.x+=dt*c.v/W*wind;if(c.x>1.2)c.x=-.2;const x=c.x*W+px*12,y=c.y*H+py*5,s=c.s;ctx.fillStyle='rgba('+state.cloud.map(Math.round).join(',')+',.58)';ctx.beginPath();ctx.ellipse(x,y,52*s,15*s,0,0,6.28);ctx.ellipse(x-27*s,y+5*s,29*s,13*s,0,0,6.28);ctx.ellipse(x+28*s,y+4*s,32*s,12*s,0,0,6.28);ctx.fill()});
- mountain(horizon-22,H*.15,.003,.6,state.far,px*8);mountain(horizon-7,H*.105,.004,2.4,state.mid,px*13);mountain(horizon+7,H*.065,.006,4.1,state.near,px*18);
- if(state.mist>.02){let m=ctx.createLinearGradient(0,horizon-45,0,horizon+30);m.addColorStop(0,'transparent');m.addColorStop(.55,'rgba(255,245,235,'+(state.mist*.5)+')');m.addColorStop(1,'transparent');ctx.fillStyle=m;ctx.fillRect(0,horizon-45,W,75)}
- let water=ctx.createLinearGradient(0,horizon,0,H);water.addColorStop(0,rgb(state.water));water.addColorStop(1,rgb(state.bottom));ctx.fillStyle=water;ctx.fillRect(0,horizon,W,H-horizon);
- treeX.forEach((x,i)=>tree(x*W,horizon+7,H*(.13+(i%3)*.025),18+(i%4)*7,true));
- for(let y=horizon+5;y<H;y+=7){let d=(y-horizon)/(H-horizon),wave=Math.sin(t*2+y*.13)*(8+d*22)*wind;ctx.fillStyle='rgba('+state.sun.map(Math.round).join(',')+','+(.24*(1-d*.7))+')';ctx.fillRect(sx-(sr*.6+d*sr*3)/2+wave,y,sr*.6+d*sr*3,2)}
- ctx.strokeStyle='rgba(255,255,255,.14)';for(let i=0;i<25;i++){let y=horizon+12+i/25*(H-horizon-15),x=(t*20*wind+i*137)%(W+160)-80;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+30+(i%5)*19,y);ctx.stroke()}
- ctx.fillStyle=rgb(state.ground);ctx.fillRect(0,horizon-2,W,10);treeX.forEach((x,i)=>tree(x*W,horizon+8,H*(.14+(i%3)*.026),20+(i%4)*8,false));
- // A small warm lakeside cabin anchors the scene.
- const cx=W*.51,cy=horizon+7;ctx.fillStyle='#47352f';ctx.fillRect(cx-42,cy-40,84,40);ctx.fillStyle='#29232a';ctx.beginPath();ctx.moveTo(cx-54,cy-38);ctx.lineTo(cx,cy-76);ctx.lineTo(cx+54,cy-38);ctx.fill();ctx.fillStyle=mode==='night'?'#ffd987':'#f8dca8';ctx.shadowColor='#ffc86b';ctx.shadowBlur=mode==='night'?18:6;ctx.fillRect(cx-28,cy-27,13,14);ctx.fillRect(cx+15,cy-27,13,14);ctx.shadowBlur=0;
- birds.forEach(b=>{if(mode==='night')return;b.x+=b.v*dt;if(b.x>1.1)b.x=-.1;let x=b.x*W,y=b.y*H+Math.sin(t*2+b.p)*8,flap=Math.sin(t*9+b.p)*5;ctx.strokeStyle='rgba(20,27,38,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-9,y+flap);ctx.quadraticCurveTo(x,y-7,x+9,y+flap);ctx.stroke()});
- if(mode==='night'||mode==='evening')fireflies.forEach(f=>{let a=(mode==='night'?1:.35)*(.3+.7*(.5+.5*Math.sin(t*3+f.p)));ctx.fillStyle='rgba(255,239,140,'+a+')';ctx.shadowColor='#ffe88a';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(f.x*W,f.y*H,2,0,6.28);ctx.fill();ctx.shadowBlur=0});
- requestAnimationFrame(draw)}
- window.addEventListener('pointermove',e=>{targetX=(e.clientX/W-.5)*2;targetY=(e.clientY/H-.5)*2},{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=performance.now()});requestAnimationFrame(draw);
+ const el=id=>document.getElementById(id);
+ const codes={0:['Clear sky','☀️'],1:['Mainly clear','🌤️'],2:['Partly cloudy','⛅'],3:['Overcast','☁️'],45:['Fog','🌫️'],48:['Depositing rime fog','🌫️'],51:['Light drizzle','🌦️'],53:['Drizzle','🌦️'],55:['Heavy drizzle','🌧️'],56:['Freezing drizzle','🌧️'],57:['Freezing drizzle','🌧️'],61:['Light rain','🌦️'],63:['Rain','🌧️'],65:['Heavy rain','🌧️'],66:['Freezing rain','🌧️'],67:['Freezing rain','🌧️'],71:['Light snow','🌨️'],73:['Snow','❄️'],75:['Heavy snow','❄️'],77:['Snow grains','🌨️'],80:['Rain showers','🌦️'],81:['Rain showers','🌧️'],82:['Heavy showers','⛈️'],85:['Snow showers','🌨️'],86:['Heavy snow showers','❄️'],95:['Thunderstorm','⛈️'],96:['Thunderstorm with hail','⛈️'],99:['Severe thunderstorm','⛈️']};
+ const set=(id,value)=>{const node=el(id);if(node)node.textContent=value};
+ const clock=v=>v?new Date(v).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'--:--';
+ async function load(lat,lon){
+  set('weatherStatus','Loading current conditions…');
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=1';
+  const response=await fetch(url);if(!response.ok)throw new Error('Weather service unavailable');
+  const data=await response.json(),c=data.current,d=data.daily,info=codes[c.weather_code]||['Current conditions','🌤️'];
+  set('weatherTemp',Math.round(c.temperature_2m));set('weatherIcon',info[1]);set('weatherDescription',info[0]);set('weatherFeels','Feels like '+Math.round(c.apparent_temperature)+'°C');
+  set('weatherHumidity',Math.round(c.relative_humidity_2m)+'%');set('weatherWind',Math.round(c.wind_speed_10m)+' km/h');set('weatherMetricFeels',Math.round(c.apparent_temperature)+'°C');set('weatherUv',d.uv_index_max?.[0]??'--');
+  set('weatherHigh',Math.round(d.temperature_2m_max?.[0])+'°');set('weatherLow',Math.round(d.temperature_2m_min?.[0])+'°');set('weatherSunrise',clock(d.sunrise?.[0]));set('weatherSunset',clock(d.sunset?.[0]));
+  set('weatherDay',new Date().toLocaleDateString(undefined,{weekday:'long'}).toUpperCase());set('weatherUpdated','LIVE WEATHER · UPDATED '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}));
+  try{const geo=await fetch('https://geocoding-api.open-meteo.com/v1/reverse?latitude='+lat+'&longitude='+lon+'&language=en&format=json');const place=await geo.json();const p=place.results?.[0];set('weatherLocation',p?[p.name,p.admin1,p.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', '):'Your current location')}catch{set('weatherLocation','Your current location')}
+  set('weatherStatus','Weather based on your device location');
+  const hero=el('weatherHero');if(hero)hero.dataset.condition=info[0];
+ }
+ function locate(){if(!navigator.geolocation){set('weatherLocation','Location not supported');set('weatherDescription','Enable location in your browser');set('weatherStatus','Your browser does not support location access.');return}
+  set('weatherLocation','Finding your location…');set('weatherDescription','Waiting for location permission');
+  navigator.geolocation.getCurrentPosition(pos=>load(pos.coords.latitude,pos.coords.longitude).catch(()=>{set('weatherLocation','Weather unavailable');set('weatherDescription','Could not load local weather');set('weatherStatus','Please refresh and try again.')}),err=>{set('weatherLocation','Location access needed');set('weatherDescription','Allow location to see your local forecast');set('weatherStatus',err.code===1?'Location permission was declined. Enable it in browser site settings, then refresh.':'Could not determine your location. Please refresh and try again.')},{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+ }
+ el('weatherRefresh')?.addEventListener('click',locate);locate();
 })();
 </script>
 

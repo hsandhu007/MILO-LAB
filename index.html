@@ -237,18 +237,32 @@ body.time-night .birds{stroke:#d6e6ff;opacity:.6}
 .greeting-scene h1{position:absolute;z-index:2;top:6%;left:0;right:0;margin:0;padding:0 16px;text-align:center;color:#fff;font-family:Fraunces,Georgia,serif;font-size:clamp(26px,5vw,56px);font-weight:600;line-height:1.15;text-shadow:0 2px 14px #0009;pointer-events:none}
 @media(max-width:600px){.greeting-scene{height:clamp(260px,62vw,360px);border-radius:18px;margin:22px 0}.greeting-scene h1{font-size:clamp(26px,7vw,40px)}}
 @media(prefers-reduced-motion:reduce){.greeting-scene canvas{animation:none}}
+
+/* MILO LAB 2027 visual refresh: brighter cool-spectrum glass, clearer hierarchy */
+:root{--bg:#070d1b;--panel:rgba(18,29,53,.78);--line:rgba(126,190,232,.20);--text:#f5f9ff;--muted:#a8bad3;--cyan:#5de1ee;--violet:#9d9bff;--pink:#f28bd1;--radius:25px}
+body{background:radial-gradient(ellipse at 12% 3%,#245b8348 0,transparent 34%),radial-gradient(ellipse at 88% 18%,#634b9c3d 0,transparent 33%),radial-gradient(ellipse at 48% 100%,#1c8d9c20 0,transparent 42%),var(--bg)}
+.topbar{background:#081326d9;border-bottom-color:#83d8ef22}
+.brandmark{box-shadow:0 0 30px #5de1ee55}
+.glass,.feature,.game-tile,.myday-panel,.myday-stat{border-color:#80c9eb25;background:linear-gradient(145deg,#1a3150c9,#101a30e8);box-shadow:0 20px 60px #02081755,inset 0 1px #ffffff12}
+.feature:hover,.game-tile:hover{border-color:#6de3f2aa;box-shadow:0 22px 60px #25bfe522,0 0 30px #8d8aff19}
+.btn.primary{background:linear-gradient(110deg,#5de1ee,#76b9ff 55%,#b49aff);box-shadow:0 10px 30px #5de1ee30}
+.eyebrow,.feature .tag,.tile-type,.score{color:#74e7f2}
+.gradient{background:linear-gradient(100deg,#fff 5%,#7de8ef 38%,#9cb8ff 68%,#e4a4ff);background-clip:text}
+.orb.one{background:#4c7dff}.orb.two{background:#26d7dc}.orb.three{background:#bd70ff}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="ambient"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
-<header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="brandmark">M</span><span>MILO LAB<small>PLAY BEYOND ORDINARY</small></span></a><nav class="nav"><a href="#explore">Explore</a><a href="#myday">My Day</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a><a href="#explore" id="openMusicNav">Music</a></nav><span class="pill">BETA · 001</span></div></header>
+<header class="topbar"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="brandmark">M</span><span>MILO LAB<small>PLAY BEYOND ORDINARY</small></span></a><nav class="nav"><a href="#explore">Explore</a><a href="#myday">My Day</a><a href="#arcade">Arcade</a><a href="#studio">Studio</a><a href="./planner/">2027 Planner</a><a href="#explore" id="openMusicNav">Music</a></nav><span class="pill">BETA · 001</span></div></header>
 <main class="wrap">
 <section class="hero greeting-scene" aria-label="Animated greeting landscape">
  <canvas id="greetingCanvas" width="1200" height="675" aria-label="A house beside a lake, surrounded by trees and birds"></canvas>
  <h1 id="greetingHeadline" aria-live="polite"></h1>
 </section>
-<section class="section" id="explore"><div class="section-head"><div><div class="eyebrow">01 / Discover</div><h2>Enter your playground.</h2></div><div class="sub">Pick a portal. Follow your curiosity.</div></div><div class="grid">
+<section class="section" id="explore"><div class="section-head"><div><div class="eyebrow">01 / Discover</div><h2>Enter your playground.</h2></div><div class="sub">Pick a portal. Follow your curiosity.</div></div><div class="grid"><article class="feature glass" style="border-color:#69dce966;background:linear-gradient(145deg,#173c54dd,#242044dd)"><div class="icon">✦</div><span class="arrow">↗</span><h3>MILO 2027 Planner</h3><p>Plan your year, build habits, track goals and money, collect memories and organize every trip.</p><span class="tag">PLAN · GROW · REMEMBER</span><a href="./planner/" aria-label="Open MILO 2027 Planner" style="position:absolute;inset:0"></a></article>
+
 <article class="feature glass"><div class="icon">🕹️</div><span class="arrow">↗</span><h3>Retro Arcade</h3><p>Quick games, pixel energy and high-score moments. Your next “one more try”.</p><span class="tag">PLAY · INTERACTIVE</span><button onclick="document.querySelector('#arcade').scrollIntoView({behavior:'smooth'})" aria-label="Open arcade"></button></article>
 <article class="feature glass music-feature">
  <div class="icon">🎧</div><span class="arrow">↗</span><h3>MILO Player</h3>
